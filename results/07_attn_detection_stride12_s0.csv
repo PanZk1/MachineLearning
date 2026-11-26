@@ -1,0 +1,19 @@
+mode,sampling,p,method,AUPRC,PK,cfg
+delete,random,0.05,CPiRi stability-aware (proposal),0.010296790449808907,0.018421052631578946,L0_rank_lam0_sym
+delete,random,0.1,CPiRi stability-aware (proposal),0.00889765192734926,0.011842105263157893,L0_rank_lam0_sym
+delete,random,0.2,CPiRi stability-aware (proposal),0.014646688308537154,0.030363036303630363,L0_rank_lam0_sym
+delete,random,0.05,CPiRi mean attention,0.0089823404845326,0.015789473684210527,L0_meanattn_ij
+delete,random,0.1,CPiRi mean attention,0.007321621320778231,0.007894736842105263,L0_meanattn_ij
+delete,random,0.2,CPiRi mean attention,0.011061578719712525,0.01254125412541254,L0_meanattn_ij
+add,random,0.05,CPiRi stability-aware (proposal),0.06959738082477919,0.08157894736842106,L0_rank_lam0_sym
+add,random,0.1,CPiRi stability-aware (proposal),0.1324268642326913,0.1276315789473684,L0_rank_lam0_sym
+add,random,0.2,CPiRi stability-aware (proposal),0.2278317231237818,0.23366336633663365,L0_rank_lam0_sym
+add,random,0.05,CPiRi mean attention,0.0845074545655751,0.09736842105263158,L0_meanattn_sym
+add,random,0.1,CPiRi mean attention,0.15446140921919863,0.1881578947368421,L0_meanattn_sym
+add,random,0.2,CPiRi mean attention,0.24994657226321843,0.26996699669966995,L0_meanattn_sym
+add,dist_matched,0.05,CPiRi stability-aware (proposal),0.054443403986601926,0.06578947368421052,Lmean_rank_lam0_ji
+add,dist_matched,0.1,CPiRi stability-aware (proposal),0.10849728781836435,0.125,Lmean_rank_lam0_ji
+add,dist_matched,0.2,CPiRi stability-aware (proposal),0.1903060067343912,0.21914191419141912,Lmean_rank_lam0_ji
+add,dist_matched,0.05,CPiRi mean attention,0.06785186733405667,0.06842105263157894,L3_meanattn_ij
+add,dist_matched,0.1,CPiRi mean attention,0.10489370346357027,0.09210526315789473,L3_meanattn_ij
+add,dist_matched,0.2,CPiRi mean attention,0.18316262870845973,0.1491749174917492,L3_meanattn_ij

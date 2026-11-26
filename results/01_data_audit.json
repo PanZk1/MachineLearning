@@ -1,0 +1,52 @@
+{
+ "shape": [
+  34272,
+  207
+ ],
+ "start": "2012-03-01 00:00:00",
+ "end": "2012-06-27 23:55:00",
+ "nan": 0,
+ "zeros": 575302,
+ "size": 7094304,
+ "adj_pos": 1722,
+ "self_loops": 207,
+ "nonself": 1515,
+ "symmetric": false,
+ "ids_match": true,
+ "reciprocal_pairs": 202,
+ "w_quantiles": [
+  0.1,
+  0.125,
+  0.175,
+  0.32,
+  0.586,
+  0.847,
+  1.0
+ ],
+ "outdeg": [
+  0,
+  7.0,
+  18
+ ],
+ "indeg": [
+  0,
+  7.0,
+  17
+ ],
+ "isolated_nodes_out": 5,
+ "timestamps_all_zero": 2148,
+ "sensor_zero_frac_max": 0.2010387488328665,
+ "sensors_zero_gt10pct": 34,
+ "zero_runs": 25963,
+ "zero_run_len_q": [
+  2.0,
+  71.0,
+  366.5200000000041,
+  1683.0
+ ],
+ "zero_in_runs_ge_288": 129574,
+ "frac_336win_sensor_has_zero": 0.6304364908540544,
+ "frac_336win_any_sensor_zero": 1.0,
+ "kernel_reproduces_adj": 1.0215663720503088e-07,
+ "road_dist_finite_pairs": 11753
+}

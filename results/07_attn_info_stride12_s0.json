@@ -1,0 +1,46 @@
+{
+ "spearman": {
+  "L0_meanattn_sym": {
+   "pearson": -0.017895684960745607,
+   "resid_corr": -0.01838456398788353,
+   "comissing": 0.05014017323943993,
+   "neg_euclid": 0.06294391244177248,
+   "adj>0": 0.0649719559895873
+  },
+  "L3_meanattn_sym": {
+   "pearson": 0.022148704746127307,
+   "resid_corr": 0.018219630163891633,
+   "comissing": 0.09689700314874657,
+   "neg_euclid": -0.10155724991596532,
+   "adj>0": -0.015585333742114451
+  },
+  "Lmean_rank_lam0_sym": {
+   "pearson": -0.17533409219614857,
+   "resid_corr": -0.16333090750653836,
+   "comissing": -0.03522431483090479,
+   "neg_euclid": 0.07470200273132566,
+   "adj>0": 0.03423653578260914
+  },
+  "Lmean_rank_lam1_sym": {
+   "pearson": -0.18399604973711103,
+   "resid_corr": -0.1703370506851849,
+   "comissing": -0.03377983137997227,
+   "neg_euclid": 0.08281978451308523,
+   "adj>0": 0.028949922125938665
+  }
+ },
+ "selected": {
+  "delete/random": [
+   "L0_rank_lam0_sym",
+   "L0_meanattn_ij"
+  ],
+  "add/random": [
+   "L0_rank_lam0_sym",
+   "L0_meanattn_sym"
+  ],
+  "add/dist_matched": [
+   "Lmean_rank_lam0_ji",
+   "L3_meanattn_ij"
+  ]
+ }
+}

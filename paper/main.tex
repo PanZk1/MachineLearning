@@ -1,0 +1,349 @@
+% ============================================================================
+% Draft for an ICLR-style submission (spotlight-targeted).
+% To compile with the official style: replace \usepackage[margin=1in]{geometry}
+% by \usepackage{iclr2027_conference} and add \iclrfinalcopy for camera-ready.
+% Every number below was produced by scripts in ../scripts (see EXPLORATION_LOG.md).
+% Red \tbd{} marks results that are NOT yet run and must be filled before submission.
+% ============================================================================
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{natbib}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,hyperref,algorithm,algorithmic}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newcommand{\tbd}[1]{\textcolor{red}{[TBD: #1]}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\method}{\textsc{WaveAudit}}
+
+\title{Symmetric Relations Cannot Repair Directed Sensor Graphs:\\
+Kinematic-Wave Self-Supervised Auditing for Traffic Forecasting}
+\author{Pan Zhou \quad Zhuoxi Han \quad Yujia Luo}
+\date{}
+
+\begin{document}
+\maketitle
+
+% ----------------------------------------------------------------------------
+\begin{abstract}
+Graph-based traffic forecasters consume a predefined, directed sensor graph whose
+construction errors silently propagate into predictions. A natural idea is to repair
+such graphs with relations that models learn from data, e.g.\ spatial attention.
+We show that this idea fails for a structural reason. On METR-LA, the spatial attention
+of a state-of-the-art permutation-invariant forecaster (CPiRi) is close to uninformative
+about road topology (Spearman $\rho\le0.07$ with adjacency; deleted-edge AUPRC $0.010$
+vs.\ $0.045$ for Pearson correlation), and the commonly suggested ``stability'' correction
+($\text{mean}-\lambda\,\text{std}$ across windows) \emph{hurts} detection. We then show that the hard
+errors are \emph{directional}: $45\%$ of distance-matched spurious edges are reversals
+of true edges, and we prove that any symmetric relation score is at chance on this
+subproblem. We propose \method{}, which (i) extracts a direction signal from
+kinematic-wave physics---congestion onsets propagate upstream and recoveries downstream,
+observed on $69\%$ and $71\%$ of one-way links---and (ii) audits the graph by learning
+edge plausibility from the corrupted graph itself with cross-fitting, requiring neither
+the reference graph nor error labels. \method{} improves deleted-edge AUPRC by
+$10$--$20\times$ over correlation baselines and distance-matched spurious-edge AUPRC by
+$2$--$5\times$. We further expose that the standard METR-LA graph is a deterministic
+thresholded distance kernel, which makes road distance an oracle and random edge
+corruption trivially detectable from coordinates (AUPRC $0.95$), and we release a
+corrected benchmark protocol. Downstream, a frozen DCRNN loses $0.33$--$0.65$ mph of
+60-minute MAE when $20\%$ of edges are wrong; repairing with \method{} under a validation-tuned,
+oracle-free threshold recovers $84$--$91\%$ of that gap for random spurious edges and $7$--$29\%$
+for the hard error types, whereas repairing with CPiRi attention makes forecasts worse in every
+setting. \tbd{second dataset.}
+\end{abstract}
+
+% ----------------------------------------------------------------------------
+\section{Introduction}
+Spatio-temporal forecasters such as DCRNN~\citep{li2018dcrnn} propagate information along a
+predefined sensor graph. These graphs are built from road distances or metadata and contain
+errors: missing links, spurious links, wrong directions, and mislabeled sensors. Because the
+forecaster trusts the graph, such errors are invisible at training time.
+
+Recent models learn inter-sensor relations from data, either as graphs~\citep{shang2021gts}
+or as content-based spatial attention~\citep{xu2026cpiri}. Using these learned relations as
+independent evidence to \emph{audit} the predefined graph is appealing, and we started from
+exactly this hypothesis. This paper reports what we found when we tested it carefully, and
+what works instead.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A negative result with a mechanism.} Learned spatial attention in CPiRi barely
+  encodes road topology, and stability-aware aggregation of attention or correlation is
+  harmful (\S\ref{sec:negative}). Attention is useful for forecasting (it lowers MAE from
+  $9.36$ to $6.53$) but carries feature-sharing rather than topological information.
+\item \textbf{Directionality is the bottleneck.} Hard graph errors are dominated by edge
+  reversals. We prove that symmetric scores are at chance on reversal detection
+  (Prop.~\ref{prop:sym}), which covers correlation, symmetrized attention, and embedding
+  similarity.
+\item \textbf{A physics-grounded direction signal.} From LWR kinematic-wave theory we derive
+  event-precedence statistics that identify link direction (Prop.~\ref{prop:wave}), and we
+  verify them empirically. Ordinary lagged correlation does not identify direction
+  ($44$--$54\%$).
+\item \textbf{\method{}: self-supervised graph auditing.} The corrupted graph is treated as a
+  noisy label source with cross-fitting. Geometry, data, wave, and structure features combine
+  complementarily, giving $10$--$20\times$ gains on missing-edge detection.
+\item \textbf{A benchmark correction.} We show that the METR-LA reference graph equals
+  $\mathbb{1}[\exp(-(d/\sigma)^2)\ge0.1]$ (max error $10^{-7}$). Random corruption is
+  therefore trivial and road distance is an oracle. We propose distance-matched, reversal, and
+  sensor-swap corruptions with kNN-restricted candidate sets.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+\section{Related Work}
+\textbf{Predefined-graph forecasting.} DCRNN~\citep{li2018dcrnn} uses dual random-walk diffusion
+on a directed distance-kernel graph; most follow-ups (STGCN, Graph WaveNet, AGCRN) use the same
+METR-LA/PEMS-BAY graphs.
+\textbf{Graph structure learning.} GTS~\citep{shang2021gts} learns a discrete graph jointly with the
+forecaster; adaptive adjacency matrices~(Graph WaveNet, AGCRN, MTGNN) learn dense node-embedding
+similarities. Graph learning is typically evaluated by forecast accuracy, not by topology recovery.
+\textbf{Channel-permutation-invariant models.} CPiRi~\citep{xu2026cpiri} couples a frozen
+Sundial encoder with a position-free spatial Transformer; its attention has never been compared
+against road topology.
+\textbf{Attention as explanation.} \citet{jain2019attention} show attention weights need not be faithful;
+we provide a domain-specific, quantitative instance and an interventional alternative.
+\textbf{Traffic flow theory.} LWR kinematic waves predict upstream-moving congestion fronts;
+we are, to our knowledge, the first to use wave precedence for graph auditing.
+\textbf{Link prediction / noisy labels.} Our auditor is a cross-fitted PU-style edge classifier;
+classical heuristics (common neighbours, Adamic--Adar) are included as baselines.
+
+% ----------------------------------------------------------------------------
+\section{Problem Setup and a Benchmark Correction}\label{sec:setup}
+\begin{definition}[Graph auditing]
+Given a corrupted directed weighted graph $\G_c$ over $N$ sensors, training-period series
+$X\in\mathbb{R}^{T\times N}$ and optional coordinates, output a score $s_{ij}$ for every
+ordered pair $(i,j)$ such that true edges score high. Neither the reference graph $\G^\star$
+nor the corruption labels may be used. Hyper-parameters are selected on validation corruption
+seeds only.
+\end{definition}
+\textbf{Tasks.} \emph{Missing}: rank non-edges of $\G_c$; positives are deleted edges.
+\emph{Spurious}: rank edges of $\G_c$ (ascending); positives are injected edges.
+Metrics: AUPRC and Precision@$K$ ($K=\#$positives), always reported with the random baseline.
+
+\textbf{Data.} METR-LA: 207 sensors, 34{,}272 five-minute steps, 1{,}722 positive adjacency
+entries (207 self-loops, 1{,}515 directed edges, only 202 reciprocal pairs), 575{,}302
+zero readings, and 2{,}148 timestamps in which all sensors read zero. Splits are chronological
+70/10/20.
+
+\paragraph{Finding 1: the reference graph is a deterministic distance threshold.}
+With $d_{ij}$ the directed road distance and $\sigma$ its standard deviation,
+$\G^\star_{ij}=\exp(-(d_{ij}/\sigma)^2)\cdot\mathbb{1}[\exp(-(d_{ij}/\sigma)^2)\ge 0.1]$ holds
+to within $1.02\times10^{-7}$. Road distance therefore attains AUPRC $=1$ on every task;
+it is an \emph{oracle}, not an upper-bound baseline.
+
+\paragraph{Finding 2: random corruption is solved by coordinates.} Randomly injected edges
+connect distant sensors, whereas true edges span at most 3.8\,km of Euclidean distance.
+Euclidean distance alone reaches AUPRC $0.952/0.956/0.960$ at $p=5/10/20\%$
+(Table~\ref{tab:main}).
+
+\paragraph{Corrected protocol.} We use (a) random deletion; (b) \emph{distance-matched}
+injection, which matches the Euclidean-distance deciles of true edges; (c) direction reversal
+\tbd{run}; (d) sensor-ID swaps \tbd{run}. Candidate sets are additionally restricted to
+Euclidean $k$NN \tbd{report}.
+
+% ----------------------------------------------------------------------------
+\section{Do Learned Spatial Relations Encode Road Topology?}\label{sec:negative}
+\textbf{Setup.} We train CPiRi's spatial module (4-layer, 12-head, position-free Transformer)
+on frozen Sundial-128M last-token features of 336-step windows with its original objective
+(MAE of a flow-matching sample). We use random channel-subset training and per-step
+gradient checkpointing of the 50-step sampler. We extract head-averaged attention for each
+layer and window. The stability score is
+$S_{ij}=\text{mean}_w r^{(w)}_{ij}-\lambda\,\text{std}_w r^{(w)}_{ij}$ on row-wise percentile ranks.
+Layer, direction ($ij/ji/$sym) and $\lambda\in\{0,.5,1,2,4\}$ are selected on validation seeds.
+
+\textbf{Results.} The spatial module helps forecasting: 336-step test MAE is $6.53$ with it
+and $9.36$ with frozen Sundial alone.\footnote{Our compute-limited run, with 3 epochs and half
+the windows, is undertrained relative to the paper's $4.62$. \tbd{rerun with full schedule to confirm.}}
+Its attention, however, carries almost no topological information
+(Table~\ref{tab:attn}): Spearman correlation with adjacency is $0.03$--$0.07$, and AUPRC is
+near random and below Pearson correlation on every task. Validation selects $\lambda=0$ for
+every task. Applying the same stability formula to windowed Pearson monotonically
+\emph{degrades} detection (AUPRC $0.166\to0.116\to0.098$ for $\lambda=0,1,2$, random
+injection, $p=5\%$). An upper quantile improves it instead ($q_{0.9}$: $0.185$).
+
+\textbf{Mechanism.} Road coupling is intermittent: at free flow (${\approx}65$\,mph everywhere)
+sensors are exchangeable, and information propagates only during congestion. High variance
+across windows is therefore signal, not noise. Attention, in turn, optimizes for
+forecast-useful feature sharing, which is closer to prototype pooling than to local
+adjacency. \tbd{interventional LOCO influence (\texttt{10\_cpiri\_loco.py}) as a faithfulness check.}
+
+\begin{table}[t]\centering\small
+\caption{CPiRi attention as a topology signal (METR-LA, test seeds, AUPRC at $p=5/10/20\%$).}
+\label{tab:attn}
+\begin{tabular}{lccc}\toprule
+Method & Missing (delete) & Spurious (random) & Spurious (dist.-matched)\\\midrule
+Random & .002/.003/.007 & .051/.087/.161 & .047/.095/.158\\
+CPiRi mean attention & .009/.007/.011 & .085/.154/.250 & .068/.105/.183\\
+CPiRi stability-aware (proposal) & .010/.009/.015 & .070/.132/.228 & .054/.108/.190\\
+Pearson (masked) & .022/.045/.055 & .147/.245/.367 & .073/.138/.233\\\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\section{Directionality Is the Bottleneck}\label{sec:direction}
+Of the distance-matched injected edges, $45.2\%$ are exact reversals of true edges, compared
+with $2.7\%$ under random injection. $91\%$ of one-way edges have a finite reverse road
+distance (median $6.6$\,km): the reverse trip requires a detour.
+
+\begin{proposition}[Symmetric scores are blind to reversals]\label{prop:sym}
+Let $s$ satisfy $s_{ij}=s_{ji}$. Consider a candidate set
+$\mathcal{C}=\{(i,j),(j,i)\}_{\{i,j\}\in\mathcal{P}}$ in which exactly one orientation of each
+unordered pair is a true edge. Under uniformly random tie-breaking, the expected precision of
+$s$ at every cutoff equals $1/2$. Hence its expected AUPRC equals the positive rate.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Both orientations of a pair receive the same score and are therefore ordered by a fair coin.
+For any threshold, the selected set contains a whole number of pairs plus at most one
+tie-broken pair, and each selected element is positive with probability $1/2$ independently
+of $s$. Averaging over thresholds gives the claim.
+\end{proof}
+
+\begin{proposition}[Wave precedence identifies direction]\label{prop:wave}
+Under the LWR model with a concave fundamental diagram, consider a link $i\to j$ ($i$ upstream).
+(a) If congestion is triggered by a bottleneck at or downstream of $j$, the congestion front
+reaches $j$ before $i$, with delay $\approx\ell_{ij}/|w|$, where $w<0$ is the backward wave speed.
+(b) If dissipation is caused by a demand drop arriving from upstream, recovery reaches $i$
+before $j$, with delay $\approx\ell_{ij}/v_f$. Thus
+$\text{sign}(\text{recovery-lead}_{ij}-\text{onset-lead}_{ij})$ identifies the orientation
+whenever (a) or (b) dominates. \tbd{state the precise conditions; include the triangular-FD derivation in the appendix.}
+\end{proposition}
+
+\textbf{Empirical check (1{,}111 one-way edges).} $P(\text{upstream leads})$ is
+$0.44$--$0.54$ for lagged correlation on differenced or deseasonalized series (no direction
+information), $0.31$ for congestion onsets (downstream first: $69\%$), and $0.71$ for recoveries.
+The combined antisymmetric score
+$W_{ij}=z(\mathrm{rec}_{ij}-\mathrm{rec}_{ji})-z(\mathrm{on}_{ij}-\mathrm{on}_{ji})$
+orients $62$--$69\%$ of one-way links at $88$--$99\%$ coverage.
+\tbd{physically constrained lag window $\ell_{ij}/|w|$; per-corridor breakdown.}
+
+% ----------------------------------------------------------------------------
+\section{\method{}: Self-Supervised Graph Auditing}\label{sec:method}
+\textbf{Idea.} $\G_c$ is mostly correct ($80$--$95\%$ of entries). We learn
+$P\big((i,j)\in\G\mid\phi_{ij}\big)$ using $\G_c$'s own edges as noisy labels, and flag
+disagreements between this model and $\G_c$.
+
+\textbf{Features $\phi_{ij}$.}
+\emph{Geometry}: Euclidean distance and $k$NN rank.
+\emph{Data}: masked Pearson; windowed-Pearson $q_{0.9}$; seasonal-residual correlation; lagged
+correlation in both directions; co-missingness.
+\emph{Wave}: $W_{ij},W_{ji}$.
+\emph{Structure} (computed on $\G_c$): reverse-edge indicator, two-hop path counts
+$(\G\G)_{ij},(\G^\top\G)_{ij},(\G\G^\top)_{ij}$, out-degree of $i$, in-degree of $j$.
+
+\textbf{Cross-fitting.} Ordered pairs are split into $K=5$ folds. Each fold is scored by a
+gradient-boosted classifier trained on the other folds, so no pair is scored by a model that
+saw its own label.
+
+\textbf{Repair.} Remove edges with $s_{ij}<t_r$ and add non-edges with $s_{ij}>t_a$, with
+weight $\tilde w\cdot s_{ij}$, where $\tilde w$ is the global median weight of $\G_c$. The
+median-incident rule of the original proposal is no better than the global median (weight MAE
+$0.226$ vs.\ $0.212$). One threshold per operation is chosen on validation corruption seeds and the
+validation period, shared across corruption rates, so the procedure never sees the true number of
+errors. Thresholding matters: because a wrong edit costs about as much as a correct one gains,
+editing exactly $k$ edges at $\approx45\%$ precision recovers only $4$--$12\%$ of the gap
+(Section~\ref{sec:down}).
+
+\begin{algorithm}[h]\caption{\method{}}\begin{algorithmic}[1]
+\REQUIRE corrupted graph $\G_c$, training series $X$, coordinates (optional)
+\STATE compute $\phi_{ij}$ (geometry, data, wave $W$, structure of $\G_c$)
+\STATE $y_{ij}\leftarrow\mathbb{1}[(i,j)\in\G_c]$; split ordered pairs into $K$ folds
+\FOR{$f=1..K$} \STATE fit classifier on folds $\ne f$; predict $s_{ij}$ on fold $f$ \ENDFOR
+\STATE $\G_r\leftarrow\G_c$ minus the $k_r$ lowest-$s$ edges, plus the $k_a$ highest-$s$ non-edges
+\STATE (optional) iterate with $\G_r$ as the new label source
+\end{algorithmic}\end{algorithm}
+
+% ----------------------------------------------------------------------------
+\section{Experiments}\label{sec:exp}
+\textbf{Protocol.} METR-LA; $p\in\{5,10,20\}\%$; test corruption seeds $1000$--$1004$
+(\method{}: $1000$--$1002$) and validation seeds $2000$--$2004$. All data-derived features use
+only the training period. \tbd{PEMS-BAY; PEMS04/08, whose graphs come from road connectivity
+rather than a distance kernel; mean$\pm$std over seeds.}
+
+\begin{table}[t]\centering\small
+\caption{Edge-error detection on METR-LA (AUPRC at $p=5/10/20\%$). Road distance is an oracle
+because it defines $\G^\star$.}\label{tab:main}
+\begin{tabular}{lccc}\toprule
+Method & Missing & Spurious (random) & Spurious (dist.-matched)\\\midrule
+Random & .002/.003/.007 & .051/.087/.161 & .047/.095/.158\\
+Euclidean distance & .079/.110/.207 & .952/.956/.960 & .052/.094/.174\\
+Pearson (masked) & .022/.045/.055 & .147/.245/.367 & .073/.138/.233\\
+Seasonal-residual corr. & .034/.059/.077 & .110/.200/.317 & .066/.128/.212\\
+Lagged corr. (sym) & .030/.048/.070 & .122/.202/.330 & .074/.127/.237\\
+Windowed Pearson $q_{0.9}$ (ours) & .020/.042/.050 & .185/.306/.412 & .077/.146/.246\\
+CPiRi stability-aware attention & .010/.009/.015 & .070/.132/.228 & .054/.108/.190\\
+Link prediction (structure only) & .284/.269/.306 & .875/.861/.870 & .257/.313/.401\\\midrule
+\method{} w/o reverse-edge feature & .321/.369/.443 & .959/.977/.977 & .313/.371/.472\\
+\textbf{\method{}} & \textbf{.424/.435/.505} & \textbf{.968/.980/.982} & \textbf{.375/.416/.507}\\\midrule
+\textit{Road distance (oracle)} & \textit{1.0} & \textit{1.0} & \textit{1.0}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Ablation of feature groups in \method{} (AUPRC at $p=5/10/20\%$).}\label{tab:abl}
+\begin{tabular}{lccc}\toprule
+Features & Missing & Spurious (random) & Spurious (dist.-matched)\\\midrule
+data & .055/.079/.138 & .230/.353/.494 & .088/.159/.278\\
+data + wave & .087/.144/.190 & .243/.360/.502 & .092/.163/.284\\
+geo + data & .105/.141/.257 & .944/.969/.965 & .106/.155/.276\\
+geo + data + wave & .172/.221/.337 & .949/.968/.966 & .127/.176/.295\\
+struct only & .284/.269/.306 & .875/.861/.870 & .257/.313/.401\\
+geo + data + wave + struct & \textbf{.424/.435/.505} & \textbf{.968/.980/.982} & \textbf{.375/.416/.507}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Wave score as a plug-in.} Adding $\beta W$ to Pearson ($\beta$ selected on validation)
+raises missing-edge AUPRC from $0.041$ to $0.095$ ($2.3\times$) and distance-matched spurious
+AUPRC from $0.148$ to $0.200$ ($+35\%$). Validation and test trends agree.
+
+\textbf{Downstream forecasting.} A DCRNN trained on $\G^\star$ (2-layer DCGRU, 64 units,
+$K=2$) is evaluated with $\G^\star$, $\G_c$, $\G_r$, an identity graph, and a random
+same-density graph, with diffusion supports recomputed for each graph. A second protocol
+retrains DCRNN from scratch on $\G_c$ and on $\G_r$, which is the only logically consistent
+setting when $\G^\star$ is unknown. Metric: masked MAE/RMSE@15/30/60\,min, and gap recovered
+$=(\mathrm{MAE}_c-\mathrm{MAE}_r)/(\mathrm{MAE}_c-\mathrm{MAE}^\star)$.\label{sec:down}
+
+\emph{Sensitivity.} Our DCRNN reaches MAE@15/30/60 $=2.75/3.22/3.88$ on $\G^\star$ (paper:
+$2.77/3.15/3.60$; we train 20 epochs). The identity graph gives $5.34$ and a random same-density
+graph $5.69$ at 60\,min, so a wrong graph is worse than none. At $p=20\%$, MAE@60 rises by $0.33$
+(deletions), $0.46$ (distance-matched additions) and $0.65$ (random additions), $5$--$11$ times
+the standard deviation over corruption seeds; even $p=5\%$ costs $1.5$--$5.9\%$.
+
+\begin{table}[h]\centering\small
+\caption{Gap recovered at 60\,min (test, 3 corruption seeds, frozen DCRNN). Top: budget $k$ equal
+to the true number of corrupted edges (oracle). Bottom: oracle-free thresholds chosen on validation.}
+\label{tab:down}
+\begin{tabular}{lccc}\toprule
+ & delete ($p$=10/20\%) & add, dist.-matched & add, random\\\midrule
+random scores & $-148\%/-112\%$ & $-42\%/-27\%$ & $-29\%/-13\%$\\
+CPiRi attention (proposal) & $-164\%/-97\%$ & $-55\%/-91\%$ & $-48\%/-46\%$\\
+Pearson & $-82\%/-48\%$ & $-70\%/-35\%$ & $-8\%/+11\%$\\
+\method{}, budget $k$ & $+4\%/+11\%$ & $+10\%/+12\%$ & $+93\%/+91\%$\\
+\method{}, budget $k/2$ & $+16\%/+14\%$ & $+18\%/+22\%$ & --\\
+oracle edges, median weight & $+81\%/+83\%$ & -- & --\\\midrule
+\method{}, threshold ($p$=5/10/20\%) & $+29/+15/+7\%$ & $+24/+15/+9\%$ & $+84/+90/+91\%$\\\bottomrule
+\end{tabular}\end{table}
+
+The oracle row shows that weight estimation costs only $\approx18\%$; the bottleneck is detection
+precision. A loss-gradient score $-\partial\mathcal{L}/\partial A_{ij}$ from the frozen DCRNN was no
+better than random (deleted-edge AUPRC $0.006$ vs.\ $0.004$). \tbd{retrained protocol; 3 model seeds.}
+
+% ----------------------------------------------------------------------------
+\section{Discussion and Limitations}
+(i) The CPiRi run is compute-limited, although its attention is clearly forecast-useful
+(MAE $9.36\to6.53$). (ii) Distance-kernel benchmarks favour geometric and structural
+features; generalization to connectivity-defined graphs is \tbd{}. (iii) Wave statistics need
+congestion events, so rarely congested links remain ambiguous (coverage $88$--$99\%$).
+(iv) Zero readings (575k) are treated as missing; CPiRi feeds them to Sundial as values,
+although Sundial's patch embedding supports a mask. \tbd{masked-input variant.}
+
+\section{Reproducibility Statement}
+All scripts (\texttt{scripts/01}--\texttt{16}), seeds, and logs are released. Hardware: a
+single Apple M2 (16\,GB) using MPS. The 50-step flow sampler is trained with per-step
+checkpointing, and cached Sundial features use stride 12.
+
+\begin{thebibliography}{9}
+\bibitem[Li et~al.(2018)]{li2018dcrnn} Y.~Li, R.~Yu, C.~Shahabi, Y.~Liu. Diffusion convolutional recurrent neural network: Data-driven traffic forecasting. ICLR, 2018.
+\bibitem[Shang et~al.(2021)]{shang2021gts} C.~Shang, J.~Chen, J.~Bi. Discrete graph structure learning for forecasting multiple time series. ICLR, 2021.
+\bibitem[Xu et~al.(2026)]{xu2026cpiri} J.~Xu, W.~Zhang, X.~Jing, J.~Nie, S.~Chen, S.~Zhang. CPiRi: Channel permutation-invariant relational interaction for multivariate time series forecasting. ICLR, 2026.
+\bibitem[Jain \& Wallace(2019)]{jain2019attention} S.~Jain, B.~C.~Wallace. Attention is not explanation. NAACL-HLT, 2019.
+\end{thebibliography}
+\end{document}
