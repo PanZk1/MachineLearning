@@ -1,0 +1,41 @@
+{
+ "tag": "h1_c500_learned",
+ "n_labelled_twoway": 168,
+ "n_graph_changes_when_flipped": 163,
+ "n_rule_wrong": 10,
+ "rule": {
+  "all": 0.9387,
+  "ambiguous_half": 0.9259
+ },
+ "data_corr_flow": {
+  "all": 0.638,
+  "ambiguous_half": 0.679,
+  "on_rule_wrong": 0.3
+ },
+ "data_corr_occ": {
+  "all": 0.6074,
+  "ambiguous_half": 0.6543,
+  "on_rule_wrong": 0.5
+ },
+ "data_lag_flow": {
+  "all": 0.6442,
+  "ambiguous_half": 0.6543,
+  "on_rule_wrong": 0.8
+ },
+ "data_lag_occ": {
+  "all": 0.7485,
+  "ambiguous_half": 0.7531,
+  "on_rule_wrong": 0.6
+ },
+ "rule+data_logistic": {
+  "all": 0.9387,
+  "ambiguous_half": 0.9259,
+  "n_overrides": 0,
+  "overrides_correct": 0
+ },
+ "auc_detect_rule_error": {
+  "geometry_only": 0.5627,
+  "data_only": 0.4072,
+  "combined_cv": 0.4183
+ }
+}

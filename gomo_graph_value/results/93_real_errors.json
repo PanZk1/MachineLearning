@@ -1,0 +1,185 @@
+{
+ "info": {
+  "nearest": {
+   "moved": 213
+  },
+  "n_with_opposite_candidate": 363,
+  "n_with_runnerup_road": 93,
+  "stale_pool_segments": 3027
+ },
+ "true": {
+  "edges": 1595,
+  "removed": 0,
+  "added": 0,
+  "reversed": 0,
+  "jaccard": 1.0
+ },
+ "nearest": {
+  "edges": 1561,
+  "removed": 966,
+  "added": 932,
+  "reversed": 171,
+  "jaccard": 0.2489117530668777
+ },
+ "opp10": {
+  "edges": 1704,
+  "removed": 230,
+  "added": 339,
+  "reversed": 18,
+  "jaccard": 0.7057911065149949
+ },
+ "road210": {
+  "edges": 1595,
+  "removed": 36,
+  "added": 36,
+  "reversed": 1,
+  "jaccard": 0.9558553034947884
+ },
+ "opp25": {
+  "edges": 1571,
+  "removed": 543,
+  "added": 519,
+  "reversed": 58,
+  "jaccard": 0.49763481551561023
+ },
+ "road225": {
+  "edges": 1624,
+  "removed": 72,
+  "added": 101,
+  "reversed": 3,
+  "jaccard": 0.8979952830188679
+ },
+ "opp50": {
+  "edges": 1608,
+  "removed": 887,
+  "added": 900,
+  "reversed": 225,
+  "jaccard": 0.2837675350701403
+ },
+ "road250": {
+  "edges": 1658,
+  "removed": 142,
+  "added": 205,
+  "reversed": 5,
+  "jaccard": 0.8072222222222222
+ },
+ "opp100": {
+  "edges": 1564,
+  "removed": 1262,
+  "added": 1231,
+  "reversed": 757,
+  "jaccard": 0.1178343949044586
+ },
+ "road2100": {
+  "edges": 1716,
+  "removed": 325,
+  "added": 446,
+  "reversed": 15,
+  "jaccard": 0.6222439980401764
+ },
+ "stale5": {
+  "edges": 1210,
+  "removed": 438,
+  "added": 53,
+  "reversed": 1,
+  "jaccard": 0.7020631067961165
+ },
+ "stale10": {
+  "edges": 1001,
+  "removed": 653,
+  "added": 59,
+  "reversed": 3,
+  "jaccard": 0.5695284159613059
+ },
+ "stale20": {
+  "edges": 725,
+  "removed": 910,
+  "added": 40,
+  "reversed": 3,
+  "jaccard": 0.41896024464831805
+ },
+ "randmatch_nearest": {
+  "edges": 1561,
+  "removed": 966,
+  "added": 932,
+  "reversed": 70,
+  "jaccard": 0.2489117530668777
+ },
+ "randmatch_opp10": {
+  "edges": 1704,
+  "removed": 230,
+  "added": 339,
+  "reversed": 11,
+  "jaccard": 0.7057911065149949
+ },
+ "randmatch_road210": {
+  "edges": 1595,
+  "removed": 36,
+  "added": 36,
+  "reversed": 0,
+  "jaccard": 0.9558553034947884
+ },
+ "randmatch_opp25": {
+  "edges": 1571,
+  "removed": 543,
+  "added": 519,
+  "reversed": 22,
+  "jaccard": 0.49763481551561023
+ },
+ "randmatch_road225": {
+  "edges": 1624,
+  "removed": 72,
+  "added": 101,
+  "reversed": 2,
+  "jaccard": 0.8979952830188679
+ },
+ "randmatch_opp50": {
+  "edges": 1608,
+  "removed": 887,
+  "added": 900,
+  "reversed": 69,
+  "jaccard": 0.2837675350701403
+ },
+ "randmatch_road250": {
+  "edges": 1658,
+  "removed": 142,
+  "added": 205,
+  "reversed": 3,
+  "jaccard": 0.8072222222222222
+ },
+ "randmatch_opp100": {
+  "edges": 1564,
+  "removed": 1262,
+  "added": 1231,
+  "reversed": 120,
+  "jaccard": 0.1178343949044586
+ },
+ "randmatch_road2100": {
+  "edges": 1716,
+  "removed": 325,
+  "added": 446,
+  "reversed": 12,
+  "jaccard": 0.6222439980401764
+ },
+ "randmatch_stale5": {
+  "edges": 1210,
+  "removed": 438,
+  "added": 53,
+  "reversed": 2,
+  "jaccard": 0.7020631067961165
+ },
+ "randmatch_stale10": {
+  "edges": 1001,
+  "removed": 653,
+  "added": 59,
+  "reversed": 2,
+  "jaccard": 0.5695284159613059
+ },
+ "randmatch_stale20": {
+  "edges": 725,
+  "removed": 910,
+  "added": 40,
+  "reversed": 2,
+  "jaccard": 0.41896024464831805
+ }
+}

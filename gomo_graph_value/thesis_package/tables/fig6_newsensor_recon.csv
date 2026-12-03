@@ -1,0 +1,8 @@
+method,raw,shape,corr
+learned: no graph,426.65,116.823,0.867
+learned: geometry,346.76,112.912,0.874
+learned: graph,364.466,111.13,0.869
+learned: graph + aug,358.708,108.549,0.868
+road-graph neighbour mean,352.886,104.639,0.864
+Euclidean kNN mean,418.908,114.481,0.861
+network weekly profile,444.381,116.655,0.864

@@ -1,0 +1,17 @@
+{
+ "run": "gomo__increase__road__h8__s0",
+ "ds": "gomo",
+ "model": "increase",
+ "rel": "road",
+ "split": 8,
+ "seed": 0,
+ "n_new": 100,
+ "best_val": 130.75408935546875,
+ "epochs": 79,
+ "test": {
+  "raw": 346.2063903808594,
+  "shape": 169.45252990722656,
+  "corr": 0.6809030699193025
+ },
+ "sec": 2179.8527615070343
+}

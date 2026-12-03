@@ -1,0 +1,17 @@
+{
+ "run": "PEMS04__increase__road__h2__s0",
+ "ds": "PEMS04",
+ "model": "increase",
+ "rel": "road",
+ "split": 2,
+ "seed": 0,
+ "n_new": 61,
+ "best_val": 42.05858612060547,
+ "epochs": 91,
+ "test": {
+  "raw": 77.632568359375,
+  "shape": 41.68845748901367,
+  "corr": 0.8607390936054736
+ },
+ "sec": 2100.0078189373016
+}

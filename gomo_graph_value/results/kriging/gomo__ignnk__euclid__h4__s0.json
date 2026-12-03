@@ -1,0 +1,17 @@
+{
+ "run": "gomo__ignnk__euclid__h4__s0",
+ "ds": "gomo",
+ "model": "ignnk",
+ "rel": "euclid",
+ "split": 4,
+ "seed": 0,
+ "n_new": 100,
+ "best_val": 297.11199951171875,
+ "epochs": 21,
+ "test": {
+  "raw": 414.6158752441406,
+  "shape": 134.46017456054688,
+  "corr": 0.8031753153625015
+ },
+ "sec": 12.467068672180176
+}

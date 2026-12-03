@@ -1,0 +1,6 @@
+error,frozen,frozen_random,retrained,retrained_random
+nearest,164.18,211.01,71.27,69.53
+opp25,130.89,195.36,71.32,69.85
+road250,110.71,160.17,71.52,
+stale10,180.48,218.33,71.96,
+true,71.15,,71.15,

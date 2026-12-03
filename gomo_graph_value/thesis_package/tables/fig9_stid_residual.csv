@@ -1,0 +1,37 @@
+ds,setting,series,mae,sd,n
+gomo,"no graph, no ID",STID,94.509,0.059,3
+gomo,node ID,STID,64.757,0.193,3
+gomo,road graph,STID,75.902,0.261,3
+gomo,graph + ID,STID,64.518,0.06,3
+gomo,"no graph, no ID",STID + calendar residual,67.685,0.145,3
+gomo,node ID,STID + calendar residual,64.919,0.084,3
+gomo,road graph,STID + calendar residual,66.269,0.159,3
+gomo,graph + ID,STID + calendar residual,64.532,0.135,3
+gomo,"no graph, no ID",DCRNN + calendar residual,68.617,0.278,3
+gomo,node ID,DCRNN + calendar residual,68.385,0.227,3
+gomo,road graph,DCRNN + calendar residual,67.281,0.025,3
+gomo,graph + ID,DCRNN + calendar residual,67.901,0.396,3
+PEMS04,"no graph, no ID",STID,26.839,0.021,3
+PEMS04,node ID,STID,16.242,0.045,3
+PEMS04,road graph,STID,21.213,0.031,3
+PEMS04,graph + ID,STID,16.334,0.157,3
+PEMS04,"no graph, no ID",STID + calendar residual,16.01,0.063,3
+PEMS04,node ID,STID + calendar residual,15.772,0.018,3
+PEMS04,road graph,STID + calendar residual,15.963,0.063,3
+PEMS04,graph + ID,STID + calendar residual,15.682,0.052,3
+PEMS04,"no graph, no ID",DCRNN + calendar residual,16.298,0.043,3
+PEMS04,node ID,DCRNN + calendar residual,16.299,0.022,3
+PEMS04,road graph,DCRNN + calendar residual,16.652,0.085,3
+PEMS04,graph + ID,DCRNN + calendar residual,16.885,0.129,3
+PEMS08,"no graph, no ID",STID,18.79,0.035,3
+PEMS08,node ID,STID,13.293,0.071,3
+PEMS08,road graph,STID,15.28,0.068,3
+PEMS08,graph + ID,STID,13.358,0.036,3
+PEMS08,"no graph, no ID",STID + calendar residual,13.375,0.002,3
+PEMS08,node ID,STID + calendar residual,13.404,0.068,3
+PEMS08,road graph,STID + calendar residual,13.444,0.063,3
+PEMS08,graph + ID,STID + calendar residual,13.523,0.09,3
+PEMS08,"no graph, no ID",DCRNN + calendar residual,13.687,0.023,3
+PEMS08,node ID,DCRNN + calendar residual,13.486,0.033,3
+PEMS08,road graph,DCRNN + calendar residual,14.219,0.02,3
+PEMS08,graph + ID,DCRNN + calendar residual,14.195,0.06,3

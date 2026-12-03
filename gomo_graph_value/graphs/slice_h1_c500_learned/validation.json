@@ -1,0 +1,29 @@
+{
+ "mode": "learned",
+ "N": 500,
+ "T": 17472,
+ "radius_km": 3.4091676153745194,
+ "mean_q": 0.9557361118979414,
+ "frac_q_below_0.8": 0.0,
+ "flow_zero_or_missing": 0.012401671245421242,
+ "edges": 2633,
+ "density": 0.01055310621242485,
+ "reciprocal": 0.10254462590201291,
+ "outdeg_pct_5_50_95": [
+  1.0,
+  3.0,
+  17.0
+ ],
+ "sinks": 3,
+ "sources": 4,
+ "isolated": 0,
+ "edge_m_median": 1013.9996804783752,
+ "sigma_m": 806.7025882873166,
+ "jaccard_true_vs_kNN_euclid": 0.1621009735114331,
+ "jaccard_true_vs_ball_euclid": 0.14624591947769314,
+ "jaccard_true_vs_GOMO_routes_kernel": 0.14921875,
+ "GOMO_routes_density": 0.024821643286573145,
+ "corr_true_edges": 0.5030578661586945,
+ "corr_lift_vs_dist_matched_nonedges": 0.008436761481757944,
+ "upstream_leads_frac_lag1": 0.560197493353589
+}

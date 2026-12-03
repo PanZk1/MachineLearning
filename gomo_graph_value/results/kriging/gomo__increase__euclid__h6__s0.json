@@ -1,0 +1,17 @@
+{
+ "run": "gomo__increase__euclid__h6__s0",
+ "ds": "gomo",
+ "model": "increase",
+ "rel": "euclid",
+ "split": 6,
+ "seed": 0,
+ "n_new": 100,
+ "best_val": 248.38546752929688,
+ "epochs": 97,
+ "test": {
+  "raw": 396.0466003417969,
+  "shape": 162.64584350585938,
+  "corr": 0.6790274118088132
+ },
+ "sec": 2682.7085564136505
+}

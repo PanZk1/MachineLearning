@@ -1,0 +1,13 @@
+diff --git a/model/Run.py b/model/Run.py
+index a1f4799..d38998d 100755
+--- a/model/Run.py
++++ b/model/Run.py
+@@ -21,7 +21,7 @@ from lib.TrainInits import print_model_parameters
+ #*************************************************************************#
+ Mode = 'Train'
+ DEBUG = 'True'
+-DATASET = 'PEMSD4'      #PEMSD4 or PEMSD8
++DATASET = os.environ.get('DATASET', 'PEMSD4')      #PEMSD4 or PEMSD8 (patched: env)
+ DEVICE = 'cuda:0'
+ MODEL = 'AGCRN'
+ 

@@ -1,0 +1,44 @@
+{
+ "0.1": {
+  "global_tow": 396.635,
+  "global_tow:fallback_frac": 0.0,
+  "HA": 84.38,
+  "HA:fallback_frac": 0.0,
+  "nbr_graph": 341.165,
+  "nbr_graph:fallback_frac": 0.004,
+  "nbr_graph_sc": 76.984,
+  "nbr_graph_sc:fallback_frac": 0.004,
+  "knn_euclid": 381.162,
+  "knn_euclid:fallback_frac": 0.0,
+  "knn_euclid_sc": 76.299,
+  "knn_euclid_sc:fallback_frac": 0.0
+ },
+ "0.3": {
+  "global_tow": 398.464,
+  "global_tow:fallback_frac": 0.0,
+  "HA": 84.491,
+  "HA:fallback_frac": 0.0,
+  "nbr_graph": 353.647,
+  "nbr_graph:fallback_frac": 0.026,
+  "nbr_graph_sc": 80.063,
+  "nbr_graph_sc:fallback_frac": 0.026,
+  "knn_euclid": 386.58,
+  "knn_euclid:fallback_frac": 0.0,
+  "knn_euclid_sc": 77.889,
+  "knn_euclid_sc:fallback_frac": 0.0
+ },
+ "0.5": {
+  "global_tow": 398.284,
+  "global_tow:fallback_frac": 0.0,
+  "HA": 84.68,
+  "HA:fallback_frac": 0.0,
+  "nbr_graph": 368.022,
+  "nbr_graph:fallback_frac": 0.081,
+  "nbr_graph_sc": 84.22,
+  "nbr_graph_sc:fallback_frac": 0.081,
+  "knn_euclid": 394.109,
+  "knn_euclid:fallback_frac": 0.0,
+  "knn_euclid_sc": 81.159,
+  "knn_euclid_sc:fallback_frac": 0.0
+ }
+}

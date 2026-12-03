@@ -1,0 +1,42 @@
+{
+ "run": "h1_c500_dense__recon_none__s2",
+ "cfg": {
+  "GRAPH": "none",
+  "NODEID": 0,
+  "NMISS": 0.6,
+  "NMIN": 0.05,
+  "TARGET": "recon",
+  "USE_A": 0,
+  "NSTRUCT": 0,
+  "FEATS": [
+   "geo",
+   "head",
+   "struct",
+   "ctx",
+   "data"
+  ],
+  "EPOCHS": 40,
+  "AMP": 1,
+  "TF32": 1,
+  "COMPILE": 0,
+  "CACHE": "L336_s4"
+ },
+ "best_val": 376.91009521484375,
+ "res": {
+  "0.1|nograph": {
+   "MAE_all": 393.46241251627606,
+   "MAE_miss": 370.4842020670573,
+   "MAE_obs": 396.00653076171875
+  },
+  "0.3|nograph": {
+   "MAE_all": 387.41064453125,
+   "MAE_miss": 371.80823771158856,
+   "MAE_obs": 394.0986633300781
+  },
+  "0.5|nograph": {
+   "MAE_all": 382.4545593261719,
+   "MAE_miss": 371.8198547363281,
+   "MAE_obs": 393.05027262369794
+  }
+ }
+}

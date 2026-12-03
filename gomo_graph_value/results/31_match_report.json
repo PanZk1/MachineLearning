@@ -1,0 +1,30 @@
+{
+ "sensors": 5258,
+ "with_candidates": 5211,
+ "labelled_sensors": 4967,
+ "A_top1_nearest": 0.9190658345077511,
+ "A_top1_nearest_arterial": 0.8659150392591102,
+ "A_top1_gbdt_geometry": 0.9385947251862291,
+ "A_top1_gbdt_geometry+metadata": 0.9716126434467486,
+ "B_token_sensors": 1166,
+ "B_acc_righthand_rule": 0.9459691252144082,
+ "B_acc_gbdt": 0.9391080617495712,
+ "B_frac_model_overrides_rule": 0.012006861063464836,
+ "B_rule_acc_low_conf_half": 0.9313893653516295,
+ "B_rule_acc_high_conf_half": 0.9605488850771869,
+ "final": {
+  "how": {
+   "token": 701,
+   "oneway": 2553,
+   "minor": 1624,
+   "righthand": 333,
+   "none": 47
+  },
+  "name_agree_frac_of_labelled": 0.9531759739013625,
+  "q_quantiles_arterial_10_50_90": [
+   0.54,
+   0.957,
+   1.0
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "run": "h1_c500_dense__none_nid_nm0.6__s0",
+ "cfg": {
+  "GRAPH": "none",
+  "NODEID": 1,
+  "NMISS": 0.6,
+  "FEATS": [
+   "geo",
+   "head",
+   "struct",
+   "ctx",
+   "data"
+  ],
+  "EPOCHS": 40
+ },
+ "best_val": 70.89798736572266,
+ "res": {
+  "0.0|nograph": {
+   "MAE_all": 65.67308044433594
+  },
+  "0.1|nograph": {
+   "MAE_all": 64.50518798828125,
+   "MAE_miss": 72.98983001708984,
+   "MAE_obs": 63.568687438964844
+  }
+ }
+}

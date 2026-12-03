@@ -1,0 +1,147 @@
+{
+ "true_mae": NaN,
+ "cfg": {
+  "groups": [
+   "geo",
+   "struct",
+   "data",
+   "wave"
+  ],
+  "grid": {
+   "t_del": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3
+   ],
+   "t_add": [
+    0.5,
+    0.7,
+    0.9,
+    1.01
+   ],
+   "t_flip": [
+    0.0,
+    0.2,
+    0.3,
+    0.4
+   ],
+   "k_add": [
+    2,
+    3,
+    4,
+    99
+   ]
+  },
+  "run": "h1_c500_dense__true__cal__s0"
+ },
+ "true": [
+  {
+   "seed": 0,
+   "mae_corrupt": NaN,
+   "mae_repair": NaN,
+   "f1_corrupt": 1.0,
+   "f1_repair": 1.0,
+   "gap_recovered": null,
+   "flip": 0,
+   "dele": 0,
+   "add": 0,
+   "t_del": 0.0,
+   "t_add": 1.01,
+   "t_flip": 0.0,
+   "k_add": 2,
+   "self_f1": [
+    0.9102322661644695,
+    0.9102322661644695
+   ],
+   "ap_false_pair": null,
+   "base_false_pair": 0.0,
+   "ap_missing": null,
+   "base_missing": 0.0,
+   "dir_acc": 0.8366506520247083,
+   "dir_acc_reversed": null
+  }
+ ],
+ "del:0.2": [
+  {
+   "seed": 0,
+   "mae_corrupt": NaN,
+   "mae_repair": NaN,
+   "f1_corrupt": 0.8888888888888888,
+   "f1_repair": 0.8883478260869565,
+   "gap_recovered": null,
+   "flip": 0,
+   "dele": 0,
+   "add": 4,
+   "t_del": 0.0,
+   "t_add": 0.9,
+   "t_flip": 0.0,
+   "k_add": 2,
+   "self_f1": [
+    0.9085916045508042,
+    0.9085916045508042
+   ],
+   "ap_false_pair": null,
+   "base_false_pair": 0.0,
+   "ap_missing": 0.28355560920145867,
+   "base_missing": 0.008056449214631377,
+   "dir_acc": 0.7844827586206896,
+   "dir_acc_reversed": null
+  }
+ ],
+ "adddist:0.2": [
+  {
+   "seed": 0,
+   "mae_corrupt": NaN,
+   "mae_repair": NaN,
+   "f1_corrupt": 0.9090909090909091,
+   "f1_repair": 0.9090909090909091,
+   "gap_recovered": null,
+   "flip": 0,
+   "dele": 0,
+   "add": 0,
+   "t_del": 0.0,
+   "t_add": 1.01,
+   "t_flip": 0.0,
+   "k_add": 2,
+   "self_f1": [
+    0.910279884907141,
+    0.910279884907141
+   ],
+   "ap_false_pair": 0.3670183082335917,
+   "base_false_pair": 0.15027932960893856,
+   "ap_missing": null,
+   "base_missing": 0.0,
+   "dir_acc": 0.7954866008462623,
+   "dir_acc_reversed": null
+  }
+ ],
+ "rev:0.2": [
+  {
+   "seed": 0,
+   "mae_corrupt": NaN,
+   "mae_repair": NaN,
+   "f1_corrupt": 0.8163009404388715,
+   "f1_repair": 0.8163009404388715,
+   "gap_recovered": null,
+   "flip": 0,
+   "dele": 0,
+   "add": 0,
+   "t_del": 0.0,
+   "t_add": 1.01,
+   "t_flip": 0.0,
+   "k_add": 2,
+   "self_f1": [
+    0.9070935342121783,
+    0.9070935342121783
+   ],
+   "ap_false_pair": null,
+   "base_false_pair": 0.0,
+   "ap_missing": null,
+   "base_missing": 0.0,
+   "dir_acc": 0.7343857240905971,
+   "dir_acc_reversed": 0.708904109589041
+  }
+ ]
+}

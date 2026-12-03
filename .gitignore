@@ -32,3 +32,6 @@ ext/
 # Jupyter
 .ipynb_checkpoints/
 
+
+# GO-MO graph adjacency files are deliberately tracked (force-added)
+!gomo_graph_value/graphs/**

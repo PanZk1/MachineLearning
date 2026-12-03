@@ -1,0 +1,10 @@
+ds,graph,plain,resid,resid_sd
+gomo,nid,72.82,68.39,0.23
+PEMS04,nid,21.21,16.3,0.02
+PEMS08,nid,18.61,13.49,0.03
+gomo,true,71.15,67.28,0.03
+PEMS04,true,20.11,16.65,0.09
+PEMS08,true,16.41,14.22,0.02
+gomo,true_nid,69.7,67.9,0.4
+PEMS04,true_nid,19.35,16.88,0.13
+PEMS08,true_nid,16.05,14.19,0.06

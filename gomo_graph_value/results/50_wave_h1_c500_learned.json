@@ -1,0 +1,402 @@
+{
+ "slice": "h1_c500_learned",
+ "n_oneway": 2363,
+ "event_counts": {
+  "p90": {
+   "onset_per_sensor_median": 459.0,
+   "recovery_per_sensor_median": 5.0
+  },
+  "p95": {
+   "onset_per_sensor_median": 297.0,
+   "recovery_per_sensor_median": 2.0
+  },
+  "15": {
+   "onset_per_sensor_median": 99.0,
+   "recovery_per_sensor_median": 8.0
+  },
+  "25": {
+   "onset_per_sensor_median": 22.0,
+   "recovery_per_sensor_median": 3.0
+  }
+ },
+ "direction": {
+  "on_p90_K1": {
+   "upstream_leads": {
+    "acc": 0.5163716814159292,
+    "coverage": 0.9564113415150233
+   }
+  },
+  "on_p90_K2": {
+   "upstream_leads": {
+    "acc": 0.5258771929824562,
+    "coverage": 0.9648751586965721
+   }
+  },
+  "on_p90_K4": {
+   "upstream_leads": {
+    "acc": 0.5106475445458496,
+    "coverage": 0.9737621667371985
+   }
+  },
+  "rc_p90_K1": {
+   "upstream_leads": {
+    "acc": 0.5135135135135135,
+    "coverage": 0.046974185357596274
+   }
+  },
+  "rc_p90_K2": {
+   "upstream_leads": {
+    "acc": 0.4880952380952381,
+    "coverage": 0.07109606432501057
+   }
+  },
+  "rc_p90_K4": {
+   "upstream_leads": {
+    "acc": 0.49583333333333335,
+    "coverage": 0.10156580617858654
+   }
+  },
+  "mix_p90_K1": {
+   "upstream_leads": {
+    "acc": 0.513070447496677,
+    "coverage": 0.9551417689377909
+   }
+  },
+  "mix_p90_K2": {
+   "upstream_leads": {
+    "acc": 0.5253718285214348,
+    "coverage": 0.9674143038510368
+   }
+  },
+  "mix_p90_K4": {
+   "upstream_leads": {
+    "acc": 0.5097444781290602,
+    "coverage": 0.977147693609818
+   }
+  },
+  "on_p95_K1": {
+   "upstream_leads": {
+    "acc": 0.5227272727272727,
+    "coverage": 0.9123994921709692
+   }
+  },
+  "on_p95_K2": {
+   "upstream_leads": {
+    "acc": 0.5241071428571429,
+    "coverage": 0.9479475243334744
+   }
+  },
+  "on_p95_K4": {
+   "upstream_leads": {
+    "acc": 0.5171052631578947,
+    "coverage": 0.9648751586965721
+   }
+  },
+  "rc_p95_K1": {
+   "upstream_leads": {
+    "acc": 0.6,
+    "coverage": 0.012695725772323318
+   }
+  },
+  "rc_p95_K2": {
+   "upstream_leads": {
+    "acc": 0.5121951219512195,
+    "coverage": 0.017350825222175202
+   }
+  },
+  "rc_p95_K4": {
+   "upstream_leads": {
+    "acc": 0.546875,
+    "coverage": 0.027084214980956412
+   }
+  },
+  "mix_p95_K1": {
+   "upstream_leads": {
+    "acc": 0.5172890733056709,
+    "coverage": 0.9179009733389759
+   }
+  },
+  "mix_p95_K2": {
+   "upstream_leads": {
+    "acc": 0.5205357142857143,
+    "coverage": 0.9479475243334744
+   }
+  },
+  "mix_p95_K4": {
+   "upstream_leads": {
+    "acc": 0.5118213660245184,
+    "coverage": 0.9665679221328819
+   }
+  },
+  "on_15_K1": {
+   "upstream_leads": {
+    "acc": 0.5060670949321913,
+    "coverage": 0.592890393567499
+   }
+  },
+  "on_15_K2": {
+   "upstream_leads": {
+    "acc": 0.5090322580645161,
+    "coverage": 0.655945831570038
+   }
+  },
+  "on_15_K4": {
+   "upstream_leads": {
+    "acc": 0.5053191489361702,
+    "coverage": 0.7160389335590351
+   }
+  },
+  "rc_15_K1": {
+   "upstream_leads": {
+    "acc": 0.4774774774774775,
+    "coverage": 0.14092255607278883
+   }
+  },
+  "rc_15_K2": {
+   "upstream_leads": {
+    "acc": 0.46938775510204084,
+    "coverage": 0.18662716885315278
+   }
+  },
+  "rc_15_K4": {
+   "upstream_leads": {
+    "acc": 0.49333333333333335,
+    "coverage": 0.25391451544646637
+   }
+  },
+  "mix_15_K1": {
+   "upstream_leads": {
+    "acc": 0.5034867503486751,
+    "coverage": 0.6068556919170546
+   }
+  },
+  "mix_15_K2": {
+   "upstream_leads": {
+    "acc": 0.5009596928982726,
+    "coverage": 0.6614473127380449
+   }
+  },
+  "mix_15_K4": {
+   "upstream_leads": {
+    "acc": 0.49795918367346936,
+    "coverage": 0.7257723233178164
+   }
+  },
+  "on_25_K1": {
+   "upstream_leads": {
+    "acc": 0.5163170163170163,
+    "coverage": 0.3630977570884469
+   }
+  },
+  "on_25_K2": {
+   "upstream_leads": {
+    "acc": 0.49224806201550386,
+    "coverage": 0.43673296656792215
+   }
+  },
+  "on_25_K4": {
+   "upstream_leads": {
+    "acc": 0.5004382120946538,
+    "coverage": 0.4828607702073635
+   }
+  },
+  "rc_25_K1": {
+   "upstream_leads": {
+    "acc": 0.5574468085106383,
+    "coverage": 0.09944985188319933
+   }
+  },
+  "rc_25_K2": {
+   "upstream_leads": {
+    "acc": 0.5426829268292683,
+    "coverage": 0.13880660177740162
+   }
+  },
+  "rc_25_K4": {
+   "upstream_leads": {
+    "acc": 0.5344827586206896,
+    "coverage": 0.17181548878544223
+   }
+  },
+  "mix_25_K1": {
+   "upstream_leads": {
+    "acc": 0.5101809954751131,
+    "coverage": 0.37410071942446044
+   }
+  },
+  "mix_25_K2": {
+   "upstream_leads": {
+    "acc": 0.4783861671469741,
+    "coverage": 0.44054168429961915
+   }
+  },
+  "mix_25_K4": {
+   "upstream_leads": {
+    "acc": 0.47736976942783943,
+    "coverage": 0.4955564959796868
+   }
+  },
+  "lagcorr_flow_K1": {
+   "upstream_leads": {
+    "acc": 0.5670757511637748,
+    "coverage": 1.0
+   }
+  },
+  "lagcorr_occ_K1": {
+   "upstream_leads": {
+    "acc": 0.5848497672450275,
+    "coverage": 1.0
+   }
+  },
+  "lagcorr_flow_K2": {
+   "upstream_leads": {
+    "acc": 0.5476089716462125,
+    "coverage": 1.0
+   }
+  },
+  "lagcorr_occ_K2": {
+   "upstream_leads": {
+    "acc": 0.5708844688954718,
+    "coverage": 1.0
+   }
+  },
+  "lagcorr_flow_K4": {
+   "upstream_leads": {
+    "acc": 0.5539568345323741,
+    "coverage": 1.0
+   }
+  },
+  "lagcorr_occ_K4": {
+   "upstream_leads": {
+    "acc": 0.5497249259415996,
+    "coverage": 1.0
+   }
+  },
+  "W_p90_K1": {
+   "upstream_leads": {
+    "acc": 0.4880742049469965,
+    "coverage": 0.958104104951333
+   }
+  },
+  "W_p90_K2": {
+   "upstream_leads": {
+    "acc": 0.4776902887139108,
+    "coverage": 0.9674143038510368
+   }
+  },
+  "W_p90_K4": {
+   "upstream_leads": {
+    "acc": 0.49112169770463404,
+    "coverage": 0.977147693609818
+   }
+  },
+  "W_p95_K1": {
+   "upstream_leads": {
+    "acc": 0.4770727188513201,
+    "coverage": 0.9136690647482014
+   }
+  },
+  "W_p95_K2": {
+   "upstream_leads": {
+    "acc": 0.4768064228367529,
+    "coverage": 0.9487939060516293
+   }
+  },
+  "W_p95_K4": {
+   "upstream_leads": {
+    "acc": 0.4835598421744849,
+    "coverage": 0.9652983495556496
+   }
+  },
+  "W_15_K1": {
+   "upstream_leads": {
+    "acc": 0.49019607843137253,
+    "coverage": 0.60431654676259
+   }
+  },
+  "W_15_K2": {
+   "upstream_leads": {
+    "acc": 0.4854981084489281,
+    "coverage": 0.671180702496826
+   }
+  },
+  "W_15_K4": {
+   "upstream_leads": {
+    "acc": 0.4907300115874855,
+    "coverage": 0.7304274227676683
+   }
+  },
+  "W_25_K1": {
+   "upstream_leads": {
+    "acc": 0.49607182940516276,
+    "coverage": 0.37706305543800256
+   }
+  },
+  "W_25_K2": {
+   "upstream_leads": {
+    "acc": 0.5168855534709194,
+    "coverage": 0.4511214557765552
+   }
+  },
+  "W_25_K4": {
+   "upstream_leads": {
+    "acc": 0.4966101694915254,
+    "coverage": 0.4993652137113838
+   }
+  }
+ },
+ "learned_direction": {
+  "lagcorr only": {
+   "pair_acc": 0.5581887431231486,
+   "auc": 0.5675875918219396
+  },
+  "pooled events (mix)": {
+   "pair_acc": 0.4974608548455353,
+   "auc": 0.5035562001221755
+  },
+  "onset only": {
+   "pair_acc": 0.4997884045704613,
+   "auc": 0.5023027456902318
+  },
+  "recovery only": {
+   "pair_acc": 0.5095217943292425,
+   "auc": 0.514160954724309
+  },
+  "onset + recovery separate": {
+   "pair_acc": 0.5031739314430808,
+   "auc": 0.5083823310025899
+  },
+  "separate + lagcorr": {
+   "pair_acc": 0.534278459585273,
+   "auc": 0.543229671571299
+  }
+ },
+ "existence": {
+  "pearson flow+occ": {
+   "auc": 0.5405216504014532,
+   "auprc": 0.5319525827545233
+  },
+  "pearson + lagcorr": {
+   "auc": 0.5639367350821594,
+   "auprc": 0.5527530380884857
+  },
+  "pearson + pooled events": {
+   "auc": 0.5410402803298979,
+   "auprc": 0.5428262863976483
+  },
+  "pearson + separate on/rc": {
+   "auc": 0.5390586538643232,
+   "auprc": 0.5437754248483107
+  },
+  "all": {
+   "auc": 0.5678582293248695,
+   "auprc": 0.5656671882919828
+  }
+ },
+ "lag0_over_lag1": {
+  "p90": 4.144413948059082,
+  "p95": 2.957623243331909,
+  "15": 1.790504813194275,
+  "25": 2.0435545444488525
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "fig1": "3 seeds (rep runs); DCRNN reference bars = single checkpoint",
+ "fig2": [
+  "nid",
+  "true",
+  "true_nid"
+ ],
+ "fig3": [
+  "(a) total gain: no graph -> graph",
+  "(b) graph beyond node ID"
+ ],
+ "fig9": "complete",
+ "fig4": "GO-MO 15-min; PEMS/GO-MO multi-resolution in fig7",
+ "fig7": "complete",
+ "fig8": "complete"
+}

@@ -1,0 +1,402 @@
+{
+ "slice": "h1_c500_dense",
+ "n_oneway": 1467,
+ "event_counts": {
+  "p90": {
+   "onset_per_sensor_median": 491.0,
+   "recovery_per_sensor_median": 8.0
+  },
+  "p95": {
+   "onset_per_sensor_median": 306.0,
+   "recovery_per_sensor_median": 3.0
+  },
+  "15": {
+   "onset_per_sensor_median": 133.5,
+   "recovery_per_sensor_median": 11.0
+  },
+  "25": {
+   "onset_per_sensor_median": 36.5,
+   "recovery_per_sensor_median": 5.0
+  }
+ },
+ "direction": {
+  "on_p90_K1": {
+   "upstream_leads": {
+    "acc": 0.49680624556423,
+    "coverage": 0.9604635310156783
+   }
+  },
+  "on_p90_K2": {
+   "upstream_leads": {
+    "acc": 0.5133802816901408,
+    "coverage": 0.9679618268575324
+   }
+  },
+  "on_p90_K4": {
+   "upstream_leads": {
+    "acc": 0.48751733703190014,
+    "coverage": 0.9829584185412407
+   }
+  },
+  "rc_p90_K1": {
+   "upstream_leads": {
+    "acc": 0.569620253164557,
+    "coverage": 0.05385139740967962
+   }
+  },
+  "rc_p90_K2": {
+   "upstream_leads": {
+    "acc": 0.5462962962962963,
+    "coverage": 0.0736196319018405
+   }
+  },
+  "rc_p90_K4": {
+   "upstream_leads": {
+    "acc": 0.5257142857142857,
+    "coverage": 0.11929107021131562
+   }
+  },
+  "mix_p90_K1": {
+   "upstream_leads": {
+    "acc": 0.49928469241773965,
+    "coverage": 0.9529652351738241
+   }
+  },
+  "mix_p90_K2": {
+   "upstream_leads": {
+    "acc": 0.5059649122807017,
+    "coverage": 0.9713701431492843
+   }
+  },
+  "mix_p90_K4": {
+   "upstream_leads": {
+    "acc": 0.4881450488145049,
+    "coverage": 0.9775051124744376
+   }
+  },
+  "on_p95_K1": {
+   "upstream_leads": {
+    "acc": 0.5259692757863935,
+    "coverage": 0.9318336741649625
+   }
+  },
+  "on_p95_K2": {
+   "upstream_leads": {
+    "acc": 0.5331432644333571,
+    "coverage": 0.956373551465576
+   }
+  },
+  "on_p95_K4": {
+   "upstream_leads": {
+    "acc": 0.5310296191819464,
+    "coverage": 0.9665985003408316
+   }
+  },
+  "rc_p95_K1": {
+   "upstream_leads": {
+    "acc": 0.5769230769230769,
+    "coverage": 0.01772324471710975
+   }
+  },
+  "rc_p95_K2": {
+   "upstream_leads": {
+    "acc": 0.5555555555555556,
+    "coverage": 0.024539877300613498
+   }
+  },
+  "rc_p95_K4": {
+   "upstream_leads": {
+    "acc": 0.5957446808510638,
+    "coverage": 0.032038173142467624
+   }
+  },
+  "mix_p95_K1": {
+   "upstream_leads": {
+    "acc": 0.526007326007326,
+    "coverage": 0.9304703476482618
+   }
+  },
+  "mix_p95_K2": {
+   "upstream_leads": {
+    "acc": 0.5275985663082438,
+    "coverage": 0.950920245398773
+   }
+  },
+  "mix_p95_K4": {
+   "upstream_leads": {
+    "acc": 0.5259831460674157,
+    "coverage": 0.9706884798909339
+   }
+  },
+  "on_15_K1": {
+   "upstream_leads": {
+    "acc": 0.5085836909871244,
+    "coverage": 0.6353101567825494
+   }
+  },
+  "on_15_K2": {
+   "upstream_leads": {
+    "acc": 0.505859375,
+    "coverage": 0.6980231765507839
+   }
+  },
+  "on_15_K4": {
+   "upstream_leads": {
+    "acc": 0.5196779964221825,
+    "coverage": 0.7620995228357191
+   }
+  },
+  "rc_15_K1": {
+   "upstream_leads": {
+    "acc": 0.5789473684210527,
+    "coverage": 0.18132242672119972
+   }
+  },
+  "rc_15_K2": {
+   "upstream_leads": {
+    "acc": 0.5457142857142857,
+    "coverage": 0.23858214042263123
+   }
+  },
+  "rc_15_K4": {
+   "upstream_leads": {
+    "acc": 0.5349344978165939,
+    "coverage": 0.3122017723244717
+   }
+  },
+  "mix_15_K1": {
+   "upstream_leads": {
+    "acc": 0.5052742616033755,
+    "coverage": 0.6462167689161554
+   }
+  },
+  "mix_15_K2": {
+   "upstream_leads": {
+    "acc": 0.49510763209393344,
+    "coverage": 0.6966598500340832
+   }
+  },
+  "mix_15_K4": {
+   "upstream_leads": {
+    "acc": 0.5098214285714285,
+    "coverage": 0.7634628493524199
+   }
+  },
+  "on_25_K1": {
+   "upstream_leads": {
+    "acc": 0.5170731707317073,
+    "coverage": 0.41922290388548056
+   }
+  },
+  "on_25_K2": {
+   "upstream_leads": {
+    "acc": 0.49283667621776506,
+    "coverage": 0.4758009543285617
+   }
+  },
+  "on_25_K4": {
+   "upstream_leads": {
+    "acc": 0.5019354838709678,
+    "coverage": 0.5282890252215405
+   }
+  },
+  "rc_25_K1": {
+   "upstream_leads": {
+    "acc": 0.5769230769230769,
+    "coverage": 0.141785957736878
+   }
+  },
+  "rc_25_K2": {
+   "upstream_leads": {
+    "acc": 0.6036363636363636,
+    "coverage": 0.18745739604635311
+   }
+  },
+  "rc_25_K4": {
+   "upstream_leads": {
+    "acc": 0.6060606060606061,
+    "coverage": 0.2249488752556237
+   }
+  },
+  "mix_25_K1": {
+   "upstream_leads": {
+    "acc": 0.5269360269360269,
+    "coverage": 0.4049079754601227
+   }
+  },
+  "mix_25_K2": {
+   "upstream_leads": {
+    "acc": 0.47579529737206083,
+    "coverage": 0.49284253578732107
+   }
+  },
+  "mix_25_K4": {
+   "upstream_leads": {
+    "acc": 0.5080745341614907,
+    "coverage": 0.5487389229720518
+   }
+  },
+  "lagcorr_flow_K1": {
+   "upstream_leads": {
+    "acc": 0.5821404226312201,
+    "coverage": 1.0
+   }
+  },
+  "lagcorr_occ_K1": {
+   "upstream_leads": {
+    "acc": 0.5882753919563736,
+    "coverage": 1.0
+   }
+  },
+  "lagcorr_flow_K2": {
+   "upstream_leads": {
+    "acc": 0.5650988411724608,
+    "coverage": 1.0
+   }
+  },
+  "lagcorr_occ_K2": {
+   "upstream_leads": {
+    "acc": 0.5821404226312201,
+    "coverage": 1.0
+   }
+  },
+  "lagcorr_flow_K4": {
+   "upstream_leads": {
+    "acc": 0.5569188820722563,
+    "coverage": 1.0
+   }
+  },
+  "lagcorr_occ_K4": {
+   "upstream_leads": {
+    "acc": 0.5644171779141104,
+    "coverage": 1.0
+   }
+  },
+  "W_p90_K1": {
+   "upstream_leads": {
+    "acc": 0.5078014184397163,
+    "coverage": 0.9611451942740287
+   }
+  },
+  "W_p90_K2": {
+   "upstream_leads": {
+    "acc": 0.49402670414617006,
+    "coverage": 0.9700068166325835
+   }
+  },
+  "W_p90_K4": {
+   "upstream_leads": {
+    "acc": 0.510387811634349,
+    "coverage": 0.9843217450579413
+   }
+  },
+  "W_p95_K1": {
+   "upstream_leads": {
+    "acc": 0.47441520467836257,
+    "coverage": 0.9325153374233128
+   }
+  },
+  "W_p95_K2": {
+   "upstream_leads": {
+    "acc": 0.47364672364672367,
+    "coverage": 0.9570552147239264
+   }
+  },
+  "W_p95_K4": {
+   "upstream_leads": {
+    "acc": 0.47427766032417196,
+    "coverage": 0.967280163599182
+   }
+  },
+  "W_15_K1": {
+   "upstream_leads": {
+    "acc": 0.5072463768115942,
+    "coverage": 0.6584867075664622
+   }
+  },
+  "W_15_K2": {
+   "upstream_leads": {
+    "acc": 0.49952516619183285,
+    "coverage": 0.7177914110429447
+   }
+  },
+  "W_15_K4": {
+   "upstream_leads": {
+    "acc": 0.49825479930191974,
+    "coverage": 0.7811860940695297
+   }
+  },
+  "W_25_K1": {
+   "upstream_leads": {
+    "acc": 0.49291338582677163,
+    "coverage": 0.4328561690524881
+   }
+  },
+  "W_25_K2": {
+   "upstream_leads": {
+    "acc": 0.5348837209302325,
+    "coverage": 0.49829584185412407
+   }
+  },
+  "W_25_K4": {
+   "upstream_leads": {
+    "acc": 0.5192069392812887,
+    "coverage": 0.5501022494887525
+   }
+  }
+ },
+ "learned_direction": {
+  "lagcorr only": {
+   "pair_acc": 0.543626448534424,
+   "auc": 0.5653671850931816
+  },
+  "pooled events (mix)": {
+   "pair_acc": 0.5357873210633947,
+   "auc": 0.5396472915385935
+  },
+  "onset only": {
+   "pair_acc": 0.5112474437627811,
+   "auc": 0.5173201480050313
+  },
+  "recovery only": {
+   "pair_acc": 0.5265848670756645,
+   "auc": 0.5385374396690843
+  },
+  "onset + recovery separate": {
+   "pair_acc": 0.5289706884798909,
+   "auc": 0.54146459556273
+  },
+  "separate + lagcorr": {
+   "pair_acc": 0.5398773006134969,
+   "auc": 0.5510297204251311
+  }
+ },
+ "existence": {
+  "pearson flow+occ": {
+   "auc": 0.5624671534281306,
+   "auprc": 0.5522441386367204
+  },
+  "pearson + lagcorr": {
+   "auc": 0.5865881821129902,
+   "auprc": 0.5774132044608293
+  },
+  "pearson + pooled events": {
+   "auc": 0.5845253093031711,
+   "auprc": 0.5724480949956398
+  },
+  "pearson + separate on/rc": {
+   "auc": 0.5884796729591887,
+   "auprc": 0.5694752149372169
+  },
+  "all": {
+   "auc": 0.5966757402148171,
+   "auprc": 0.5746959264814304
+  }
+ },
+ "lag0_over_lag1": {
+  "p90": 4.283116817474365,
+  "p95": 3.3956563472747803,
+  "15": 1.8739817142486572,
+  "25": 2.0852673053741455
+ }
+}
