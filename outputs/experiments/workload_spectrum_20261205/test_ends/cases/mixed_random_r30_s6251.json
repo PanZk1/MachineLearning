@@ -1,0 +1,144 @@
+{
+  "status": "complete",
+  "case": {
+    "rate": 0.3,
+    "seed": 6251,
+    "strategy": "random",
+    "mode": "mixed",
+    "deleted": 454,
+    "added": 454
+  },
+  "windows": 2000,
+  "repair_seconds": 28.8,
+  "elapsed_seconds": 137.1,
+  "budgets": {
+    "remove": 454,
+    "add": 454,
+    "scale": [
+      1.0,
+      1.0
+    ]
+  },
+  "dcrnn": {
+    "corrupted": {
+      "3": {
+        "horizon_minutes": 15,
+        "mae": 3.183583655976895,
+        "rmse": 6.154085867649488,
+        "valid_targets": 363904
+      },
+      "6": {
+        "horizon_minutes": 30,
+        "mae": 3.9145802305403894,
+        "rmse": 7.790859426407777,
+        "valid_targets": 363928
+      },
+      "12": {
+        "horizon_minutes": 60,
+        "mae": 5.000932270792489,
+        "rmse": 9.861848094661903,
+        "valid_targets": 363727
+      }
+    },
+    "repaired": {
+      "3": {
+        "horizon_minutes": 15,
+        "mae": 2.966706093949912,
+        "rmse": 5.790295463596277,
+        "valid_targets": 363904
+      },
+      "6": {
+        "horizon_minutes": 30,
+        "mae": 3.520681215394441,
+        "rmse": 7.173124067735822,
+        "valid_targets": 363928
+      },
+      "12": {
+        "horizon_minutes": 60,
+        "mae": 4.424459668612316,
+        "rmse": 9.124453642987131,
+        "valid_targets": 363727
+      }
+    }
+  },
+  "stgcn": {
+    "corrupted": {
+      "3": {
+        "horizon_minutes": 15,
+        "mae": 3.196624659250791,
+        "rmse": 6.199147456716615,
+        "valid_targets": 363904
+      },
+      "6": {
+        "horizon_minutes": 30,
+        "mae": 3.7875239058275265,
+        "rmse": 7.55295724700819,
+        "valid_targets": 363928
+      },
+      "12": {
+        "horizon_minutes": 60,
+        "mae": 4.828101158286297,
+        "rmse": 9.512467666436747,
+        "valid_targets": 363727
+      }
+    },
+    "repaired": {
+      "3": {
+        "horizon_minutes": 15,
+        "mae": 3.178063445304256,
+        "rmse": 6.144234802375171,
+        "valid_targets": 363904
+      },
+      "6": {
+        "horizon_minutes": 30,
+        "mae": 3.761576465674529,
+        "rmse": 7.5062191649608625,
+        "valid_targets": 363928
+      },
+      "12": {
+        "horizon_minutes": 60,
+        "mae": 4.797715044525152,
+        "rmse": 9.46221151678549,
+        "valid_targets": 363727
+      }
+    }
+  },
+  "detection": {
+    "missing": {
+      "candidates": 41127,
+      "positives": 454,
+      "prevalence": 0.011038976827874632,
+      "auprc_ap": 0.8106500069660931,
+      "auprc_trapezoid": 0.8104392053823426,
+      "roc_auc": 0.9966175376818075,
+      "k": 454,
+      "precision_at_k": 0.737885462555066
+    },
+    "spurious": {
+      "candidates": 1515,
+      "positives": 454,
+      "prevalence": 0.2996699669966997,
+      "auprc_ap": 0.9921511027124356,
+      "auprc_trapezoid": 0.9921445004659278,
+      "roc_auc": 0.9954390131494268,
+      "k": 454,
+      "precision_at_k": 0.960352422907489
+    }
+  },
+  "structure": {
+    "corrupted_errors": 908,
+    "repaired": {
+      "remaining_errors": 214,
+      "edit_true_positive": 801,
+      "edit_false_positive": 107,
+      "edit_false_negative": 107,
+      "edit_precision": 0.8821585903083701,
+      "edit_recall": 0.8821585903083701,
+      "correct_rate": 0.8821585903083701
+    }
+  },
+  "graph_sha256": {
+    "corrupted": "cdbc4976faddce9a54a28d43f55b8c2cd369c9db0d4d284180acdc37899c15bd",
+    "repaired": "760d5c639bcf4f51d51135d419fd2cdb901ad8cb5407c6f1323fd3b6318cea8d"
+  }
+}

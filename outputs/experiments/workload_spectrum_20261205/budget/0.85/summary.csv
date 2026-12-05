@@ -1,0 +1,2 @@
+mode,strategy,rate_percent,dcrnn_clean_mae60,dcrnn_corrupted_mae60,dcrnn_repaired_mae60,dcrnn_recovered_ratio,dcrnn_ci_low,dcrnn_ci_high,stgcn_corrupted_mae60,stgcn_repaired_mae60,stgcn_recovered_ratio,remaining_errors,edit_precision,edit_recall,missing_auprc,spurious_auprc,spurious_auc,spurious_p_at_k
+mixed,random,10,3.9474,4.2974,4.0515,0.7028,0.1794,0.3193,4.5542,4.5464,0.8057,77.0000,0.9039,0.8355,0.8830,0.9877,0.9960,0.9671

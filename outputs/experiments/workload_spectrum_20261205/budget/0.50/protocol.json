@@ -1,0 +1,28 @@
+{
+  "scope": "workload expansion: damage spectrum and edge-level diagnosis",
+  "split": "val",
+  "specs": [
+    {
+      "mode": "mixed",
+      "strategy": "random",
+      "rate": 0.1,
+      "seed": 6251
+    }
+  ],
+  "windows": 1691,
+  "repair_scale": [
+    0.5,
+    1.0
+  ],
+  "device": "mps",
+  "window_limit": null,
+  "ranker_sha256": "7d94dd88b6f17137fe681c4a307402a656ed4a0de06ead3f0e5af253937b3ac2",
+  "stgcn_sha256": "76f6fe11bca2280ac46e0a4cac92d60a5682f14f8f9e4aaf7d7ffa7611e985b9",
+  "dcrnn_parameter_sha": "b088fb1b436056f7a59450afd941082b0a16143de2dca540bcb9f00a06af18ad",
+  "ranker_fit_damage_levels": [
+    0.02,
+    0.05,
+    0.1
+  ],
+  "note": "Ranker is frozen; no fitting or budget tuning on reported cases."
+}

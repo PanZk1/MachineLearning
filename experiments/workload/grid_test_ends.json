@@ -1,0 +1,4 @@
+[
+  {"mode": "mixed", "strategy": "random", "rate": 0.02, "seed": 6251},
+  {"mode": "mixed", "strategy": "random", "rate": 0.30, "seed": 6251}
+]

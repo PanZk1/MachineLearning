@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "dcrnn": {
+    "3": {
+      "horizon_minutes": 15,
+      "mae": 2.7440072981527046,
+      "rmse": 5.467407870349934,
+      "valid_targets": 308097
+    },
+    "6": {
+      "horizon_minutes": 30,
+      "mae": 3.219612555560196,
+      "rmse": 6.763306273739662,
+      "valid_targets": 308099
+    },
+    "12": {
+      "horizon_minutes": 60,
+      "mae": 3.9474430080112075,
+      "rmse": 8.424384269242788,
+      "valid_targets": 308127
+    }
+  },
+  "stgcn": {
+    "3": {
+      "horizon_minutes": 15,
+      "mae": 3.038370221066742,
+      "rmse": 5.95629719283407,
+      "valid_targets": 308097
+    },
+    "6": {
+      "horizon_minutes": 30,
+      "mae": 3.582889752969013,
+      "rmse": 7.298348344782774,
+      "valid_targets": 308099
+    },
+    "12": {
+      "horizon_minutes": 60,
+      "mae": 4.544510461595381,
+      "rmse": 9.185283804850684,
+      "valid_targets": 308127
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "case": "outputs/experiments/workload_spectrum_20261205/cases/mixed_random_r10_s6251_windows.npz",
+  "windows": 1691,
+  "reference": {
+    "3": {
+      "horizon_minutes": 15,
+      "mae": 2.7440072981527046,
+      "rmse": 5.467407870349934,
+      "valid_targets": 308097
+    },
+    "6": {
+      "horizon_minutes": 30,
+      "mae": 3.219612555560196,
+      "rmse": 6.763306273739662,
+      "valid_targets": 308099
+    },
+    "12": {
+      "horizon_minutes": 60,
+      "mae": 3.9474430080112075,
+      "rmse": 8.424384269242788,
+      "valid_targets": 308127
+    }
+  },
+  "corrupted": {
+    "3": {
+      "horizon_minutes": 15,
+      "mae": 2.8876186880736037,
+      "rmse": 5.743403934676264,
+      "valid_targets": 308097
+    },
+    "6": {
+      "horizon_minutes": 30,
+      "mae": 3.4340316952361145,
+      "rmse": 7.101029824761072,
+      "valid_targets": 308099
+    },
+    "12": {
+      "horizon_minutes": 60,
+      "mae": 4.297358983403183,
+      "rmse": 8.884547970036149,
+      "valid_targets": 308127
+    }
+  },
+  "decomposition": {
+    "total_damage_mae": 0.3499159753919754,
+    "spurious_effect": 0.22451461541514472,
+    "missing_effect": 0.14937997190306973,
+    "interaction": -0.02397861192623907,
+    "spurious_share_of_total": 0.641624364716826,
+    "missing_share_of_total": 0.4269024063155004,
+    "interaction_share_of_total": -0.06852677103232643,
+    "note": "Marginal effects are not additive; the interaction term is the residual."
+  },
+  "clean_reference_mae60": 3.9474430080112075,
+  "groups": {
+    "spurious:distance_q1": {
+      "edges": 38,
+      "restored_mae60": 4.263638286061133,
+      "marginal_mae60_reduction": 0.03372069734204963,
+      "share_of_total_damage": 0.09636798464052908,
+      "distance_range": [
+        0.0,
+        6.751363230937169
+      ]
+    },
+    "spurious:distance_q2": {
+      "edges": 38,
+      "restored_mae60": 4.216649344764673,
+      "marginal_mae60_reduction": 0.08070963863850977,
+      "share_of_total_damage": 0.23065434079738414,
+      "distance_range": [
+        6.751363230937169,
+        10.588307554842384
+      ]
+    },
+    "spurious:distance_q3": {
+      "edges": 38,
+      "restored_mae60": 4.254469142480596,
+      "marginal_mae60_reduction": 0.0428898409225873,
+      "share_of_total_damage": 0.12257182849266073,
+      "distance_range": [
+        10.588307554842384,
+        17.7942689657826
+      ]
+    },
+    "spurious:distance_q4": {
+      "edges": 38,
+      "restored_mae60": 4.236455766941142,
+      "marginal_mae60_reduction": 0.06090321646204089,
+      "share_of_total_damage": 0.17405097436268005,
+      "distance_range": [
+        17.7942689657826,
+        28.76426298599796
+      ]
+    },
+    "spurious:duplicates_reciprocal_edge": {
+      "edges": 5,
+      "restored_mae60": 4.308866412381946,
+      "marginal_mae60_reduction": -0.011507428978762668,
+      "share_of_total_damage": -0.03288626352618529
+    },
+    "spurious:novel_direction": {
+      "edges": 147,
+      "restored_mae60": 4.077766886542882,
+      "marginal_mae60_reduction": 0.21959209686030068,
+      "share_of_total_damage": 0.6275566487477856
+    },
+    "missing:distance_q1": {
+      "edges": 38,
+      "restored_mae60": 4.248355985985026,
+      "marginal_mae60_reduction": 0.049002997418156724,
+      "share_of_total_damage": 0.14004218402221744
+    },
+    "missing:distance_q2": {
+      "edges": 38,
+      "restored_mae60": 4.262035377802613,
+      "marginal_mae60_reduction": 0.035323605600569685,
+      "share_of_total_damage": 0.10094882224511251
+    },
+    "missing:distance_q3": {
+      "edges": 38,
+      "restored_mae60": 4.259397166281041,
+      "marginal_mae60_reduction": 0.03796181712214164,
+      "share_of_total_damage": 0.10848837947343463
+    },
+    "missing:distance_q4": {
+      "edges": 38,
+      "restored_mae60": 4.2634160512293615,
+      "marginal_mae60_reduction": 0.03394293217382138,
+      "share_of_total_damage": 0.09700309377357967
+    }
+  }
+}

@@ -1,0 +1,4 @@
+[
+  {"mode": "mixed", "strategy": "random", "rate": 0.10, "seed": 6251},
+  {"mode": "mixed", "strategy": "distance_matched", "rate": 0.10, "seed": 6251}
+]

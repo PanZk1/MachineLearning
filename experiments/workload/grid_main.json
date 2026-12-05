@@ -1,0 +1,22 @@
+[
+  {"mode": "mixed", "strategy": "random", "rate": 0.02, "seed": 6251},
+  {"mode": "mixed", "strategy": "random", "rate": 0.02, "seed": 6252},
+  {"mode": "mixed", "strategy": "random", "rate": 0.05, "seed": 6251},
+  {"mode": "mixed", "strategy": "random", "rate": 0.05, "seed": 6252},
+  {"mode": "mixed", "strategy": "random", "rate": 0.10, "seed": 6251},
+  {"mode": "mixed", "strategy": "random", "rate": 0.10, "seed": 6252},
+  {"mode": "mixed", "strategy": "random", "rate": 0.20, "seed": 6251},
+  {"mode": "mixed", "strategy": "random", "rate": 0.30, "seed": 6251},
+  {"mode": "mixed", "strategy": "distance_matched", "rate": 0.02, "seed": 6251},
+  {"mode": "mixed", "strategy": "distance_matched", "rate": 0.02, "seed": 6252},
+  {"mode": "mixed", "strategy": "distance_matched", "rate": 0.05, "seed": 6251},
+  {"mode": "mixed", "strategy": "distance_matched", "rate": 0.05, "seed": 6252},
+  {"mode": "mixed", "strategy": "distance_matched", "rate": 0.10, "seed": 6251},
+  {"mode": "mixed", "strategy": "distance_matched", "rate": 0.10, "seed": 6252},
+  {"mode": "mixed", "strategy": "distance_matched", "rate": 0.20, "seed": 6251},
+  {"mode": "mixed", "strategy": "distance_matched", "rate": 0.30, "seed": 6251},
+  {"mode": "delete", "strategy": "random", "rate": 0.10, "seed": 6251},
+  {"mode": "delete", "strategy": "distance_matched", "rate": 0.10, "seed": 6251},
+  {"mode": "add", "strategy": "random", "rate": 0.10, "seed": 6251},
+  {"mode": "add", "strategy": "distance_matched", "rate": 0.10, "seed": 6251}
+]

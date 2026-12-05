@@ -1,0 +1,39 @@
+{
+  "windows": 1691,
+  "k_per_row": 7,
+  "results": {
+    "reference": {
+      "edges": 1515,
+      "mae60": 3.9474430080112075,
+      "mae30": 3.219612555560196,
+      "mae15": 2.7440072981527046,
+      "reference_edges_recovered": 0,
+      "precision_vs_reference": 0.0
+    },
+    "corr_knn": {
+      "edges": 1968,
+      "mae60": 4.841455956721609,
+      "mae30": 3.6919984886863944,
+      "mae15": 3.02313686384169,
+      "reference_edges_recovered": 590,
+      "precision_vs_reference": 0.2997967479674797
+    },
+    "distance_knn": {
+      "edges": 1784,
+      "mae60": 4.923540724156512,
+      "mae30": 3.8574749310420833,
+      "mae15": 3.1334276233180955,
+      "reference_edges_recovered": 824,
+      "precision_vs_reference": 0.4618834080717489
+    },
+    "random_erdos_renyi": {
+      "edges": 1449,
+      "mae60": 5.891959190288181,
+      "mae30": 4.8668861332043205,
+      "mae15": 3.9658764584870667,
+      "reference_edges_recovered": 60,
+      "precision_vs_reference": 0.041407867494824016
+    }
+  },
+  "note": "Graphs are built from training data only; the forecaster is frozen."
+}

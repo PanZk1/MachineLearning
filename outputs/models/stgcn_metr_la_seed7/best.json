@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "76f6fe11bca2280ac46e0a4cac92d60a5682f14f8f9e4aaf7d7ffa7611e985b9",
+  "model": "Compact STGCN adaptation with 12-step head",
+  "model_seed": 7,
+  "selected_epoch": 5,
+  "validation_mae": 3.416371674596459,
+  "train_windows": 3996,
+  "validation_windows": 256,
+  "train_stride": 6,
+  "batch_size": 32,
+  "device": "mps",
+  "epochs": 5,
+  "learning_rate": 0.001,
+  "training_graph": "Clean METR-LA"
+}
