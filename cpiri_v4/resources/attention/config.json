@@ -1,0 +1,31 @@
+{
+  "stage": "Exploratory validation-only attention diagnostic after reduced training pilot",
+  "attention_windows": 128,
+  "rates": [
+    0.1
+  ],
+  "strategies": [
+    "random",
+    "distance_matched"
+  ],
+  "modes": [
+    "mixed"
+  ],
+  "validation_seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "lambda_grid": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "precision_k": 100,
+  "score_seed": 31415,
+  "max_lag": 12,
+  "window_length": 336,
+  "window_stride": 168
+}

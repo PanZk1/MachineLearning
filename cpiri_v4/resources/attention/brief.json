@@ -1,0 +1,36 @@
+{
+  "scope": "Exploratory validation only; not held-out test performance",
+  "trained_checkpoint_epoch": 3,
+  "selected_lambda": 0.25,
+  "selected_transpose": false,
+  "validation_auprc_ap": {
+    "random / missing": {
+      "random": 0.003802,
+      "pearson": 0.052639,
+      "cpiri_mean": 0.008501,
+      "cpiri_untrained": 0.005366,
+      "cpiri_stability": 0.007401
+    },
+    "random / spurious": {
+      "random": 0.103293,
+      "pearson": 0.268101,
+      "cpiri_mean": 0.130736,
+      "cpiri_untrained": 0.120498,
+      "cpiri_stability": 0.130831
+    },
+    "distance_matched / missing": {
+      "random": 0.003803,
+      "pearson": 0.055396,
+      "cpiri_mean": 0.008515,
+      "cpiri_untrained": 0.005369,
+      "cpiri_stability": 0.007418
+    },
+    "distance_matched / spurious": {
+      "random": 0.103689,
+      "pearson": 0.150696,
+      "cpiri_mean": 0.118722,
+      "cpiri_untrained": 0.104165,
+      "cpiri_stability": 0.120846
+    }
+  }
+}

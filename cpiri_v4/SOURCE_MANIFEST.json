@@ -1,0 +1,417 @@
+{
+  "scope": "Code and pre-existing V4 artifacts; packaging is not a new experiment",
+  "external_large_data_omitted": [
+    "CPiRi/datasets/METR-LA/data.dat",
+    "DCRNN/data/metr-la.h5"
+  ],
+  "files": [
+    {
+      "source": "graph_repair/__init__.py",
+      "destination": "graph_repair/__init__.py",
+      "sha256": "14cd9341ba153ee9cba3f7db2f5f3f9be0e9cd8b46369295d9c653363028f663",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "graph_repair/data.py",
+      "destination": "graph_repair/data.py",
+      "sha256": "f4fb7078a6bff95c31f0275059351a308e67f29f32736923c935c2e3ad2e724f",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "graph_repair/dcrnn.py",
+      "destination": "graph_repair/dcrnn.py",
+      "sha256": "ca64d34857fc560bbff5550989a60a32f821f7948e27b10078db7f159747ca8a",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "graph_repair/graphs.py",
+      "destination": "graph_repair/graphs.py",
+      "sha256": "9ba3e29a6011087a8d60217fc954614fed3d0dcf0c32442ce8413bc99a649d1d",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "graph_repair/metrics.py",
+      "destination": "graph_repair/metrics.py",
+      "sha256": "5e2b4d5eb6fcb8d73804e2b2f6b7f1373fe220fcdb027e872ff4f4ba79faeb40",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "graph_repair/scores.py",
+      "destination": "graph_repair/scores.py",
+      "sha256": "03893d7b9b6d7f4f50db83780aa00aec5230132eb80caf82c2e73d1d16aca723",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "graph_repair/structural_repair.py",
+      "destination": "graph_repair/structural_repair.py",
+      "sha256": "a6cff2a8bdccab5a495e732c68963c2413715febbf9492a9d40245c2ea8a0406",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "graph_repair/baselines.py",
+      "destination": "graph_repair/baselines.py",
+      "sha256": "1533c52b0b1bc56ab3021f1aee622c92f7252f24d979ca6152f86ffdd6153ae5",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/scripts/37_structural_counterfactual_pilot.py",
+      "destination": "scripts/37_structural_counterfactual_pilot.py",
+      "sha256": "f15897dbcb6a8208f41f048a35b98657c3210a85ba8823aa8d7899f0d60948f5",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/scripts/62_uncertainty_v4_validation.py",
+      "destination": "scripts/62_uncertainty_v4_validation.py",
+      "sha256": "8979adcb335d957eaaed815137c0828e3e236a5e70d6c9dcb002fd14e3965b81",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/scripts/63_uncertainty_v4_forecast_validation.py",
+      "destination": "scripts/63_uncertainty_v4_forecast_validation.py",
+      "sha256": "244015a79a6f9f9823caeef354b5cc30f60a1790d72e37444c849ba7b6f3740e",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/scripts/64_uncertainty_v4_final.py",
+      "destination": "scripts/64_uncertainty_v4_final.py",
+      "sha256": "cea7ce645fddb77273d9ab3dfdeb582e9998284008d218f8a17aaf5c623aa6bd",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/scripts/65_v4_counterfactual_pilot.py",
+      "destination": "scripts/65_v4_counterfactual_pilot.py",
+      "sha256": "86e27fd204f6b0d5c62126c33586774be79eba20553b5970fe319988e41cbc55",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/scripts/66_v4_counterfactual_validation.py",
+      "destination": "scripts/66_v4_counterfactual_validation.py",
+      "sha256": "0598fe7ac286b1476cb027225e4af1f6d663633911d2bc00b32ad1d79639cb7a",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/scripts/67_uncertainty_v4_random_final.py",
+      "destination": "scripts/67_uncertainty_v4_random_final.py",
+      "sha256": "ed43752d6b9e7a57389ef620c7fd7d6edba7ecf9d3fdc2a41294d2c4b82d428a",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "outputs/colab_exports/attention_validation_20261106T002852/selected_relationship_scores.npz",
+      "destination": "resources/attention/selected_relationship_scores.npz",
+      "sha256": "953b775c1eece4bb0033f92615678859f5bfa9812e8a1614dee4fa6e0b98431c",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "outputs/colab_exports/attention_validation_20261106T002852/validation_selected.json",
+      "destination": "resources/attention/validation_selected.json",
+      "sha256": "ed7b1c18c66916aedccbd4c4e840c0ea5a1e936c9327b9e8a762ae3197a38fb6",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "outputs/colab_exports/attention_validation_20261106T002852/config.json",
+      "destination": "resources/attention/config.json",
+      "sha256": "a7717248adf899eaf6fe8b918413007d4998ab1171ce27ea7e9e331aacb15832",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "outputs/colab_exports/attention_validation_20261106T002852/brief.json",
+      "destination": "resources/attention/brief.json",
+      "sha256": "fc1ecb92d73c2d70040f40b0ae573798a18a715881b2c9b418e92d233352bf8d",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "outputs/colab_exports/attention_validation_20261106T002852/provenance.json",
+      "destination": "resources/attention/provenance.json",
+      "sha256": "a337e2f0c3c7092966541410e9bd696df416726ff0550b67a0707d4175516e2f",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "outputs/experiments/structural_graph_mixed10/config.json",
+      "destination": "resources/protocol/config.json",
+      "sha256": "1d4a0ebc17ab88f8e69678c5dfe49364e51c0849708b3c2362f52119ab3b8966",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "CPiRi/datasets/METR-LA/desc.json",
+      "destination": "CPiRi/datasets/METR-LA/desc.json",
+      "sha256": "50de78295a878374246cb7c1dcecf05fb645469a344712482eb34ac0e3ebf349",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "CPiRi/datasets/METR-LA/adj_mx.pkl",
+      "destination": "CPiRi/datasets/METR-LA/adj_mx.pkl",
+      "sha256": "a35687c6e15aa228dc45027b0ed2a0ea0f4ec78f573deb992c595092d12f61b3",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "DCRNN/data/sensor_graph/adj_mx.pkl",
+      "destination": "DCRNN/data/sensor_graph/adj_mx.pkl",
+      "sha256": "a35687c6e15aa228dc45027b0ed2a0ea0f4ec78f573deb992c595092d12f61b3",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "DCRNN/data/sensor_graph/graph_sensor_locations.csv",
+      "destination": "DCRNN/data/sensor_graph/graph_sensor_locations.csv",
+      "sha256": "eb8ea96e07358b45d0e4ba3b89c2673fa20c54af50150249e627389e749ade6f",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "outputs/models/dcrnn_metr_la_official.npz",
+      "destination": "outputs/models/dcrnn_metr_la_official.npz",
+      "sha256": "aa6463fbcb4bdad9396c60f7b5a298fd34668ec802ced36d1b7be97e415638f3",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "outputs/models/dcrnn_metr_la_official.json",
+      "destination": "outputs/models/dcrnn_metr_la_official.json",
+      "sha256": "b98ef88dcb7c524248ac284207f34f470ae304cda26898db4bc70efc8d892b8c",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "DCRNN/LICENSE",
+      "destination": "third_party/DCRNN_LICENSE",
+      "sha256": "29414ec274aafdfde2e0e5f5e55f136fcd3d5e8514ab54f1809298eeb1fd5a43",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "configs/cpiri_pilot.json",
+      "destination": "configs/cpiri_pilot.json",
+      "sha256": "6bf5895e962cdd50429df179f7cd1fb6212ef0fa624c0de368557c31e957fd15",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "configs/cpiri_official_full.json",
+      "destination": "configs/cpiri_official_full.json",
+      "sha256": "de33e68ceffebe428d87664e276bb724cff3694893247d669726832235bb9800",
+      "mechanically_adapted": false
+    },
+    {
+      "source": "MachineLearning-main/results/62_uncertainty_v4_validation/ranking_metrics.csv",
+      "destination": "reference_results/62_uncertainty_v4_validation/ranking_metrics.csv",
+      "sha256": "0cee73caef28fc7f854530fdf327f9ab127662c532b74f1e1b131e504aa52b2b",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/62_uncertainty_v4_validation/ranking_summary.csv",
+      "destination": "reference_results/62_uncertainty_v4_validation/ranking_summary.csv",
+      "sha256": "15a73080aa3e65b0cfb927923685b0213130d740e7d2f0737d261de354a0b068",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/62_uncertainty_v4_validation/repair_metrics.csv",
+      "destination": "reference_results/62_uncertainty_v4_validation/repair_metrics.csv",
+      "sha256": "7a8a47fcb068e8d1129eaaeb5b4f5ff55073d569c5241371d399164568a9587a",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/62_uncertainty_v4_validation/repair_summary.csv",
+      "destination": "reference_results/62_uncertainty_v4_validation/repair_summary.csv",
+      "sha256": "d5c490a9406205e55d18cf05f14a0cacd6631886cc68209eb661615ed48abce0",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/62_uncertainty_v4_validation/selection.json",
+      "destination": "reference_results/62_uncertainty_v4_validation/selection.json",
+      "sha256": "7060195df80ea4310d7cd3057cb56e07728558a7d91f59b418e57c7b788677bd",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/63_uncertainty_v4_forecast_validation/metrics.csv",
+      "destination": "reference_results/63_uncertainty_v4_forecast_validation/metrics.csv",
+      "sha256": "b6a6a725bce470909bb4fbb24834d64a3b334ed61f052cd0b4d36174975b5624",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/63_uncertainty_v4_forecast_validation/paired.csv",
+      "destination": "reference_results/63_uncertainty_v4_forecast_validation/paired.csv",
+      "sha256": "ab507cfb2466c6df3c876858ac1065d6ef3b3c87af180df83f64c6839d787e02",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/63_uncertainty_v4_forecast_validation/protocol.json",
+      "destination": "reference_results/63_uncertainty_v4_forecast_validation/protocol.json",
+      "sha256": "355bb9fe867c67d620c3d9ab3d34355a541c28bbcc57284be5220c4e9c49730a",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/63_uncertainty_v4_forecast_validation/summary.csv",
+      "destination": "reference_results/63_uncertainty_v4_forecast_validation/summary.csv",
+      "sha256": "0d1fd6c2ca31642341285a59a60fbe099a21ab5d9bc72055558b44bdb5027c8b",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/64_uncertainty_v4_final/forecast_metrics.csv",
+      "destination": "reference_results/64_uncertainty_v4_final/forecast_metrics.csv",
+      "sha256": "d43cd79bb681405c7f69972ab35eac7c1ba7258a31449ec31af386a9ac64bcb0",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/64_uncertainty_v4_final/forecast_summary.csv",
+      "destination": "reference_results/64_uncertainty_v4_final/forecast_summary.csv",
+      "sha256": "d18570e23b81fabc121716b10ee848dbe68535a6f57f6db574a11ab4593336ac",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/64_uncertainty_v4_final/paired.csv",
+      "destination": "reference_results/64_uncertainty_v4_final/paired.csv",
+      "sha256": "382bc7d34215c1ce3338ab0a406f2bd5c1539ce10dc15fbb1bdd312054accad3",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/64_uncertainty_v4_final/protocol.json",
+      "destination": "reference_results/64_uncertainty_v4_final/protocol.json",
+      "sha256": "549f64308de36b1cd8587c7417151a448e9c163bbe2171a71d069d7d302054dc",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/64_uncertainty_v4_final/repair_metrics.csv",
+      "destination": "reference_results/64_uncertainty_v4_final/repair_metrics.csv",
+      "sha256": "29e195ae131782fd32967456890afada5c8b256e24cb9fb06d887a74efe67f2c",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/64_uncertainty_v4_final/repair_summary.csv",
+      "destination": "reference_results/64_uncertainty_v4_final/repair_summary.csv",
+      "sha256": "f2b575be93a48b58ad992b04823dd30f2113970d42ff7701284d979c4179b789",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/65_v4_counterfactual_pilot/grid.csv",
+      "destination": "reference_results/65_v4_counterfactual_pilot/grid.csv",
+      "sha256": "1f58934d67e170a87db08165ffcd478f21e98612ef868719b7fac09aa3e2f8e5",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/65_v4_counterfactual_pilot/interventions.csv",
+      "destination": "reference_results/65_v4_counterfactual_pilot/interventions.csv",
+      "sha256": "ad4adcef7380a87b3c4e54deea3067754e2d8f762240173246b1b01f3d9cb3b5",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/65_v4_counterfactual_pilot/protocol.json",
+      "destination": "reference_results/65_v4_counterfactual_pilot/protocol.json",
+      "sha256": "5497132d41d7c2ed07f6c317774b16fd8a65d0c5c78a7e3719f3cc9220acd0fb",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/confirmation.csv",
+      "destination": "reference_results/66_v4_counterfactual_validation/confirmation.csv",
+      "sha256": "9b8e08c66a1553c887fc7761cfd37d2eadb6d84ca7386380ac4e061766d0b542",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/paired.csv",
+      "destination": "reference_results/66_v4_counterfactual_validation/paired.csv",
+      "sha256": "6cea4142399921f9b56ade87a44669e0b88d742913306d82419668f02865a221",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6202/grid.csv",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6202/grid.csv",
+      "sha256": "33f24cc50014640b7151983d6b3377fc27360f0190f3e766b66f561fa8292e7d",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6202/interventions.csv",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6202/interventions.csv",
+      "sha256": "7243115446b6372d6100c41127aeed3f95f4d86e14d3d8edecbe0133359c5ff1",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6202/protocol.json",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6202/protocol.json",
+      "sha256": "6b4263c6b029e7fa71ef756b1a8da4cb2a245dd221c88f9ffc1855f40b074da3",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6203/grid.csv",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6203/grid.csv",
+      "sha256": "969ff24d5cf3ed24134c2c2d0ee85b5eca601bfe8371dd3f540937c90dc5e383",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6203/interventions.csv",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6203/interventions.csv",
+      "sha256": "478cc9675720b4832fb6bf6991557adf5ecc11f66134ef822945f49d8e295aef",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6203/protocol.json",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6203/protocol.json",
+      "sha256": "12c6b9ffafa4b2f321b781c9a40ce4d59fe9126e0e80335b09123c3d979732f2",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6204/grid.csv",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6204/grid.csv",
+      "sha256": "d2f7c271a854324f0e755c3e3e1457dabf599d5887b281eac1222ee97673f961",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6204/interventions.csv",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6204/interventions.csv",
+      "sha256": "77e237b9ac6fc520df3b593b393f91c77828b1b33643fc7dd1c5339e196bcfd9",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6204/protocol.json",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6204/protocol.json",
+      "sha256": "dd65559f623576d1314f762194c263ef4d9619cf171aa3adb2ce8ca59816fd13",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6205/grid.csv",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6205/grid.csv",
+      "sha256": "fb46229fc8a59ccfc025ee19e4f386f3c08be679a9efde4da0f76500d6cb163a",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6205/interventions.csv",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6205/interventions.csv",
+      "sha256": "d0d9ef13bc51e1a397e887e7c93107fc0c8eb49ac88ea0828dd9906ff3907155",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/66_v4_counterfactual_validation/seed_6205/protocol.json",
+      "destination": "reference_results/66_v4_counterfactual_validation/seed_6205/protocol.json",
+      "sha256": "a6f689a41e9c57f48b90aaa7f6daa4b899049e5d43604ae7b07043e1780507a0",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/67_uncertainty_v4_random_final/forecast_metrics.csv",
+      "destination": "reference_results/67_uncertainty_v4_random_final/forecast_metrics.csv",
+      "sha256": "965bdf8c7540cdec588e53e0c62f431913ab31cd6b58f9f2829f988fcacd030e",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/67_uncertainty_v4_random_final/forecast_summary.csv",
+      "destination": "reference_results/67_uncertainty_v4_random_final/forecast_summary.csv",
+      "sha256": "5e4cc4423afad524f73094ddc0883a8e9f54ab88fcb896917006b82465d3400a",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/67_uncertainty_v4_random_final/paired.csv",
+      "destination": "reference_results/67_uncertainty_v4_random_final/paired.csv",
+      "sha256": "3d4da8cc82bf2fc443989b9e70ef2121c0378ddc1e8b2c1556a865cba8093fd8",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/67_uncertainty_v4_random_final/protocol.json",
+      "destination": "reference_results/67_uncertainty_v4_random_final/protocol.json",
+      "sha256": "08cf1ee730b0c8dd06a642f6fd36d2c8af5eef7420284c707f8434110f5c53e2",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/67_uncertainty_v4_random_final/repair_metrics.csv",
+      "destination": "reference_results/67_uncertainty_v4_random_final/repair_metrics.csv",
+      "sha256": "0c2349086bef3305cb308b1a01d3125ce063da540cb214dc9b9b37d5cc01e174",
+      "mechanically_adapted": true
+    },
+    {
+      "source": "MachineLearning-main/results/67_uncertainty_v4_random_final/repair_summary.csv",
+      "destination": "reference_results/67_uncertainty_v4_random_final/repair_summary.csv",
+      "sha256": "2573a994bfd8559c7a65064483b66e2829a071da107d9fa13c50f192eaa2baff",
+      "mechanically_adapted": true
+    }
+  ]
+}

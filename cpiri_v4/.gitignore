@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.DS_Store
+/CPiRi/datasets/METR-LA/data.dat
+/DCRNN/data/metr-la.h5
+/results/
+*.log
+
+# Explicit small resources override the repository-wide data/npz exclusions.
+!/resources/attention/selected_relationship_scores.npz
+!/outputs/models/dcrnn_metr_la_official.npz
+!/DCRNN/data/
+/DCRNN/data/*
+!/DCRNN/data/sensor_graph/

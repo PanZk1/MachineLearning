@@ -1,0 +1,41 @@
+{
+  "random": {
+    "lambda": 0.0,
+    "transpose": false,
+    "validation_macro_ap": 0.05364655317934647
+  },
+  "geographic": {
+    "lambda": 0.0,
+    "transpose": false,
+    "validation_macro_ap": 0.3317415837913897
+  },
+  "pearson": {
+    "lambda": 0.0,
+    "transpose": false,
+    "validation_macro_ap": 0.1317081094656584
+  },
+  "lagged_correlation": {
+    "lambda": 0.0,
+    "transpose": true,
+    "validation_macro_ap": 0.13190723820966746
+  },
+  "window_pearson": {
+    "lambda": 0.0,
+    "transpose": true,
+    "validation_macro_ap": 0.14922201956300396
+  },
+  "cpiri_mean": {
+    "transpose": false,
+    "validation_macro_ap": 0.0666184209116301,
+    "lambda": 0.0
+  },
+  "cpiri_untrained": {
+    "transpose": true,
+    "validation_macro_ap": 0.05884953518057506
+  },
+  "cpiri_stability": {
+    "lambda": 0.25,
+    "transpose": false,
+    "validation_macro_ap": 0.06662400045547484
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "training_run": "cpiri_pilot_seed7",
+  "training_stage": "Reduced-data pilot, not a full reproduction or final model",
+  "backbone_sha256": "414435b508391f92afadd2aaeec418c806776aeccbce12e638d73a139ca5ca78",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.48.3",
+  "device": "cuda",
+  "rank_windows": 128,
+  "windows_split": "train",
+  "attention_layers": "all four spatial layers",
+  "head_aggregation": "mean before ranks",
+  "diagonal": "excluded before within-row percentile ranking",
+  "validation_used_for_orientation_and_lambda": true,
+  "test_corruptions_used": false,
+  "test_time_windows_used": false
+}

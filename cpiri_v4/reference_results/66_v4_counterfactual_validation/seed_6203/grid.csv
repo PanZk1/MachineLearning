@@ -1,0 +1,3 @@
+method,gamma,remove_budget,add_budget,precision,remove_precision,add_precision,net_errors_corrected,clean_holdout_mae,corrupted_holdout_mae,repaired_holdout_mae,gap_recovered
+structural_counterfactual,4.0,160,80,0.75,0.7,0.85,120,2.7028000591487493,3.623167399746824,3.1712718424776463,0.490994777124019
+structural_only,,160,80,0.75,0.7,0.85,120,2.7028000591487493,3.623167399746824,3.226197895579288,0.4313163740790461

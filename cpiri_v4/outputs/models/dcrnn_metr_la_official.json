@@ -1,0 +1,18 @@
+{
+  "checkpoint": "DCRNN/data/model/pretrained/METR-LA/models-2.7422-24375",
+  "checkpoint_file_hashes": {
+    "models-2.7422-24375.data-00000-of-00001": "356b2a9ce92141efc5205e790fd0c377144b506b4c5e081c3c9064b5750eae31",
+    "models-2.7422-24375.index": "53403d49c1e2d339f7127acaebcb8002dabd0d4a71cef37343bfd7e8cca686de"
+  },
+  "tensorflow_version": "2.19.0",
+  "verification_anchors": [
+    27411,
+    30835,
+    34260
+  ],
+  "max_abs_difference_mph": {
+    "clean": 2.0914514607284218e-05,
+    "transposed": 1.71382816915866e-05
+  },
+  "archive_sha256": "aa6463fbcb4bdad9396c60f7b5a298fd34668ec802ced36d1b7be97e415638f3"
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-04",
+  "scope": "Packaging and smoke verification only; no new performance experiment",
+  "python": "3.12.16",
+  "torch": "2.7.1",
+  "scikit_learn": "1.6.1",
+  "threadpoolctl": "3.8.0",
+  "unit_tests": {"passed": 4, "failed": 0},
+  "source_manifest_hashes_verified": true,
+  "data_shape": [34272, 207, 3],
+  "nonself_reference_edges": 1515,
+  "self_loops": 207,
+  "sensor_alignment_verified": true,
+  "fitting_validation_historical_graph_seeds_disjoint": true,
+  "inference_check": {
+    "validation_windows": 4,
+    "max_difference_between_numpy_and_torch_mph": 0.000080108642578125,
+    "tolerance_mph": 0.001
+  },
+  "ensemble_smoke": {
+    "fitting_graphs": 1,
+    "members": 2,
+    "feature_count": 37,
+    "held_out_validation_scores_finite": true
+  },
+  "test_performance_evaluated": false,
+  "full_V4_reproduction_completed_in_this_session": false
+}

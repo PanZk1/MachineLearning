@@ -1,0 +1,16 @@
+{
+  "scope": "validation-only pilot; no held-out graph or test-time result",
+  "ranker_kind": "cpiri_uncertainty_v4",
+  "iterative_shortlist": true,
+  "uncertainty_penalty": 1.0,
+  "graph_seed": 6205,
+  "strategy": "distance_matched",
+  "screening_validation_windows": 32,
+  "holdout_validation_windows": 32,
+  "shortlist_per_task": 320,
+  "random_interventions": 64,
+  "inclusion_probability": 0.15,
+  "ridge_alpha": 135.93563908785268,
+  "injected_labels_used_for_fitting_or_ranking": false,
+  "injected_labels_used_for_diagnostic_reporting": true
+}

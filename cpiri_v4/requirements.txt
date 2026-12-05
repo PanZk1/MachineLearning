@@ -1,0 +1,8 @@
+# Python 3.12; matching the environment used for the existing V4 results.
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.6.1
+pandas==2.2.3
+tables==3.10.2
+torch==2.7.1
+threadpoolctl==3.8.0

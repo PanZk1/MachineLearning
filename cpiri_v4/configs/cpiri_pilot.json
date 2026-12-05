@@ -1,0 +1,19 @@
+{
+  "stage": "Reduced-data pilot, not a full reproduction or final model",
+  "seed": 7,
+  "input_length": 336,
+  "output_length": 336,
+  "epochs": 3,
+  "batch_size": 4,
+  "train_windows": 512,
+  "validation_windows": 64,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.00001,
+  "gradient_clip": 3.0,
+  "scheduler_milestones": [1, 10, 25, 40],
+  "scheduler_gamma": 0.5,
+  "validation_seed": 2718,
+  "log_every_batches": 10,
+  "precision": "float32",
+  "backbone": "frozen pretrained Sundial; train official CPiRi spatial module only"
+}

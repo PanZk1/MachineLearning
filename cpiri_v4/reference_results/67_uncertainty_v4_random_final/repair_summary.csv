@@ -1,0 +1,4 @@
+method,graphs,edits,errors_after,net_errors_corrected,edit_precision
+corrupted,10,0.0,304.0,0.0,
+iterative_v3,10,240.0,102.0,202.0,0.9208333333333334
+uncertainty_v4,10,240.0,82.8,221.2,0.9608333333333334
