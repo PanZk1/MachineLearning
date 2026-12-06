@@ -1,11 +1,6 @@
-# CS 534 final project — graph error diagnosis and repair (Luo Yujia)
+# CS 534 final project — graph error diagnosis and repair 
 
-This branch contains **only my part** of the project: the final report and the
-experiments I ran for it. The teammates' directories (`WaveAudit_Gradient_Repair 2/3`,
-`gomo_graph_value`, `legacy_metr_la_waveaudit`) exist on `main` and are intentionally
-not copied here.
 
-## Where to look
 
 | Path | What it is |
 | --- | --- |
