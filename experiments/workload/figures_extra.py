@@ -28,26 +28,37 @@ RANKER_PATH = ROOT / 'outputs/experiments/fusion_multirate_20261204/ranker.jobli
 
 
 def adjacency_panel(out: Path, clean, corrupted, repaired, spurious, missing):
-    fig, axes = plt.subplots(1, 4, figsize=(11.2, 3.0))
+    """Full sparsity pattern plus a zoom on the densest edited block."""
+    from matplotlib.colors import ListedColormap
     off = ~np.eye(len(clean), dtype=bool)
-    panels = [('clean reference', clean, 'Greys'),
-              ('damaged (10% mixed)', corrupted, 'Greys'),
-              ('repaired', repaired, 'Greys')]
-    for axis, (title, graph, cmap) in zip(axes[:3], panels):
-        axis.imshow((graph > 0) & off, cmap=cmap, interpolation='nearest')
-        axis.set_title(title, fontsize=9)
-        axis.set_xticks([]); axis.set_yticks([])
-    error = np.zeros_like(clean)
-    error[(corrupted > 0) & (clean == 0) & off] = 1     # injected
-    error[(corrupted == 0) & (clean > 0) & off] = -1    # deleted
+    edits = np.zeros_like(clean)
+    edits[spurious & off] = 1
+    edits[missing & off] = -1
     residual = np.zeros_like(clean)
     residual[(repaired > 0) & (clean == 0) & off] = 1
     residual[(repaired == 0) & (clean > 0) & off] = -1
-    axis = axes[3]
-    axis.imshow(residual, cmap='coolwarm', vmin=-1, vmax=1, interpolation='nearest')
-    axis.set_title('what is still wrong after repair', fontsize=9)
-    axis.set_xticks([]); axis.set_yticks([])
-    fig.suptitle('Adjacency anatomy (red = extra edge, blue = missing edge)', fontsize=9)
+    cmap = ListedColormap(['#1C7ED6', '#F8F9FA', '#E8590C'])
+
+    # densest 60x60 window of edits via a summed-area table
+    size = 60
+    integral = np.pad(np.abs(edits).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    window = (integral[size:, size:] - integral[:-size, size:]
+              - integral[size:, :-size] + integral[:-size, :-size])
+    r0, c0 = np.unravel_index(np.argmax(window), window.shape)
+    block = (slice(r0, r0 + size), slice(c0, c0 + size))
+
+    fig, axes = plt.subplots(1, 4, figsize=(11.4, 3.0),
+                             gridspec_kw={'width_ratios': [1, 1, 1, 1]})
+    axes[0].imshow((clean > 0) & off, cmap='Greys', interpolation='nearest')
+    axes[0].set_title(f'full reference ({int(((clean>0)&off).sum())} edges)', fontsize=8.5)
+    axes[1].imshow((clean > 0)[block], cmap='Greys', interpolation='nearest')
+    axes[1].set_title(f'zoom, clean: rows {r0}-{r0+size-1}', fontsize=8.5)
+    axes[2].imshow(edits[block], cmap=cmap, vmin=-1, vmax=1, interpolation='nearest')
+    axes[2].set_title('zoom, edits: red added, blue removed', fontsize=8.5)
+    axes[3].imshow(residual, cmap=cmap, vmin=-1, vmax=1, interpolation='nearest')
+    axes[3].set_title(f'full residual ({int((residual!=0).sum())} cells)', fontsize=8.5)
+    for axis in axes:
+        axis.set_xticks([]); axis.set_yticks([])
     fig.tight_layout()
     fig.savefig(out / 'fig_adjacency.png', bbox_inches='tight', dpi=200)
     plt.close(fig)

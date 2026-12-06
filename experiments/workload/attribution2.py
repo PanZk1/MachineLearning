@@ -1,7 +1,8 @@
-"""Second attribution pass: degree, community and direction flip.
+"""Second attribution pass: binary out-degree, Louvain community and direction flip.
 
-Same marginal-effect protocol as attribution.py, different grouping of the
-injected edges. Groups are disjoint, so the shares sum to one.
+Same marginal-effect protocol as attribution.py, different groupings of the
+injected edges. Groups partition edges within each family (degree, community,
+direction), but forecast effects need not add because graph edits interact.
 """
 from __future__ import annotations
 
@@ -17,20 +18,19 @@ from pilot import (ROOT, PEER, np, torch, threadpool_limits, load_data,  # noqa:
                    DCRNNData, configure_device, verify_release)
 import run_spectrum as R  # noqa: E402
 
-COMMUNITIES = 6
-
-
 def communities(reference):
-    """Spectral clustering of the symmetrised reference graph."""
-    from sklearn.cluster import KMeans
+    """Weighted Louvain communities of the undirected reference topology."""
+    import networkx as nx
     symmetric = np.maximum(reference, reference.T)
-    degree = symmetric.sum(axis=1)
-    inv = np.divide(1.0, np.sqrt(np.maximum(degree, 1e-9)))
-    normalised = symmetric * inv[:, None] * inv[None, :]
-    values, vectors = np.linalg.eigh(normalised)
-    embedding = vectors[:, -COMMUNITIES:]
-    return KMeans(n_clusters=COMMUNITIES, n_init=10, random_state=7103
-                  ).fit_predict(embedding)
+    np.fill_diagonal(symmetric, 0)
+    graph = nx.from_numpy_array(symmetric)
+    groups = nx.algorithms.community.louvain_communities(
+        graph, weight='weight', seed=7103, resolution=1.0)
+    membership = np.full(len(reference), -1, dtype=np.int32)
+    for group_id, nodes in enumerate(groups):
+        membership[list(nodes)] = group_id
+    assert np.all(membership >= 0)
+    return membership
 
 
 def main():
@@ -51,7 +51,7 @@ def main():
     off = ~np.eye(len(reference), dtype=bool)
     pairs = np.argwhere(spurious & off)
     membership = communities(reference)
-    out_degree = reference.sum(axis=1)
+    out_degree = np.count_nonzero((reference > 0) & off, axis=1)
 
     quartile = np.quantile(out_degree, [0.25, 0.5, 0.75])
     degree_bin = np.digitize(out_degree[pairs[:, 0]], quartile)
@@ -89,7 +89,10 @@ def main():
 
     R.write(out / 'attribution2.json', dict(
         case=str(args.case), clean=clean, damaged=baseline, total_damage=float(total),
-        communities=int(COMMUNITIES), groups=detail))
+        community_method='weighted Louvain on symmetrised reference graph',
+        communities=int(np.unique(membership).size),
+        degree_method='binary directed out-degree in reference graph',
+        groups=detail))
     print(json.dumps(dict(total_damage=total), indent=2))
 
 

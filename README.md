@@ -6,6 +6,7 @@
 | --- | --- |
 | **`final_report/CS534_Final_Report.pdf`** | the report (12 pages) |
 | `final_report/main.tex` | LaTeX source, figures included in the same folder |
+| **`project_explainer/项目讲解.pdf`** | Chinese zero-background walkthrough (prerequisites, method, results, source map) |
 | `experiments/workload/` | every script that produced the numbers in the report |
 | `graph_repair/` | shared library the scripts import (data loading, graph utilities, STGCN) |
 | `outputs/experiments/workload_spectrum_20261205/` | per-case JSON, per-window error arrays, tables, figures |

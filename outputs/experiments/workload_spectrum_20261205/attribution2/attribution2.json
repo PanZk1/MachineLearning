@@ -1,0 +1,51 @@
+{
+  "case": "outputs/experiments/workload_spectrum_20261205/cases/mixed_random_r10_s6251_windows.npz",
+  "clean": 3.9474430080112075,
+  "damaged": 4.297358983403183,
+  "total_damage": 0.3499159753919754,
+  "communities": 6,
+  "groups": {
+    "degree_q1": {
+      "edges": 43,
+      "restored_mae60": 4.192783295188817,
+      "marginal_mae60_reduction": 0.10457568821436602,
+      "share_of_total_damage": 0.2988594278875678
+    },
+    "degree_q2": {
+      "edges": 39,
+      "restored_mae60": 4.2784245871996776,
+      "marginal_mae60_reduction": 0.018934396203505344,
+      "share_of_total_damage": 0.05411126537533778
+    },
+    "degree_q3": {
+      "edges": 36,
+      "restored_mae60": 4.242576110824443,
+      "marginal_mae60_reduction": 0.05478287257874026,
+      "share_of_total_damage": 0.15656007850848352
+    },
+    "degree_q4": {
+      "edges": 34,
+      "restored_mae60": 4.2582800397195815,
+      "marginal_mae60_reduction": 0.03907894368360143,
+      "share_of_total_damage": 0.11168093608708562
+    },
+    "same_community": {
+      "edges": 30,
+      "restored_mae60": 4.277591275178866,
+      "marginal_mae60_reduction": 0.019767708224317282,
+      "share_of_total_damage": 0.05649272858197892
+    },
+    "cross_community": {
+      "edges": 122,
+      "restored_mae60": 4.10730174780275,
+      "marginal_mae60_reduction": 0.19005723560043286,
+      "share_of_total_damage": 0.5431510675885289
+    },
+    "new_direction": {
+      "edges": 152,
+      "restored_mae60": 4.072844367988038,
+      "marginal_mae60_reduction": 0.22451461541514472,
+      "share_of_total_damage": 0.641624364716826
+    }
+  }
+}

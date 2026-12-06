@@ -25,7 +25,7 @@ def main():
         stats = paired(OUT / 'cases', path.name.replace('_windows.npz', ''))['dcrnn']
         meta_ = meta['case']
         rows.append(dict(label=f"{meta_['mode']}/{meta_['strategy'].replace('_', '-')}"
-                               f"/{int(round(meta_['rate'] * 100))}%",
+                               f"/{int(round(meta_['rate'] * 100))}%/s{meta_['seed']}",
                          mode=meta_['mode'], strategy=meta_['strategy'],
                          rate=meta_['rate'], **stats))
     rows.sort(key=lambda r: (r['mode'] != 'mixed', r['rate'], r['strategy']))
@@ -38,15 +38,15 @@ def main():
         colour = colours[row['mode']][row['strategy']]
         axis.plot([row['ci_low'], row['ci_high']], [y, y], color=colour, lw=1.6)
         axis.plot(row['delta_mae'], y, 'o', color=colour, ms=5)
-        axis.text(0.62, y, f"{row['delta_mae']:+.3f}", fontsize=6.5,
-                  va='center', color='#495057',
+        axis.text(0.985, y, f"{row['delta_mae']:+.3f}", fontsize=6.2,
+                  va='center', ha='right', color='#495057',
                   transform=axis.get_yaxis_transform())
     axis.axvline(0, color='#212529', lw=0.9, ls='--')
     axis.set_yticks(range(len(rows)))
     axis.set_yticklabels([r['label'] for r in rows], fontsize=7)
     axis.set_xlabel('MAE recovered by repair (mph), damaged $-$ repaired')
     axis.set_title('Every case, paired 95% CI (2-hour block bootstrap)', fontsize=9)
-    axis.set_xlim(-0.30, 0.70)
+    axis.set_xlim(-0.32, 0.78)
     axis.invert_yaxis()
     from matplotlib.lines import Line2D
     handles = [Line2D([], [], color=c, lw=2, label=l) for l, c in

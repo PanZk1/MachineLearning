@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.75in]{geometry}
 \usepackage{times}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
@@ -14,8 +14,11 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
 
-\captionsetup{font=small,labelfont=bf}
-\setlength{\parskip}{2pt}
+\captionsetup{font=normalsize,labelfont=bf}
+\setlength{\parskip}{1pt}
+\setlength{\textfloatsep}{9pt}
+\setlength{\floatsep}{7pt}
+\setlength{\intextsep}{8pt}
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
@@ -125,8 +128,9 @@ smaller STGCN checkpoint, so that conclusions are not tied to one architecture.
 DCRNN \cite{li2018dcrnn} combines bidirectional random-walk diffusion on a
 directed sensor graph with a sequence-to-sequence GRU; STGCN \cite{yu2018stgcn}
 stacks temporal convolutions with Chebyshev spatial filters; Graph WaveNet
-\cite{wu2019gwnet} adds an adaptive adjacency learned from data. All three
-consume a fixed adjacency, and all three degrade when that adjacency is wrong.
+\cite{wu2019gwnet} can combine a predefined adjacency with one learned from
+data, or use only the learned adjacency. The first two directly consume the
+supplied graph; the latter offers a learned-structure comparator.
 We use DCRNN because a frozen checkpoint is available and because its diffusion
 operator is sensitive to edge direction, which makes directional corruption
 meaningful, and STGCN because it is cheap enough to run over the whole spectrum
@@ -134,16 +138,14 @@ and differs in how far spatial information travels (two Chebyshev orders).
 
 \paragraph{Learning the graph instead of trusting it.}
 A large literature replaces the given graph with a learned one: GTS
-\cite{franceschi2019gts} samples discrete structures with a Gumbel--Softmax
-parameterisation, IDGL \cite{chen2020idgl} alternates graph learning and
-message passing, ProGNN \cite{jin2020prognn} learns a sparse robust graph with
-low-rank and sparsity priors, and \cite{zhu2021survey} surveys the family.
-These methods \emph{re-learn} the graph from features and therefore discard the
+\cite{shang2021gts} learns a discrete structure jointly with a forecaster,
+IDGL \cite{chen2020idgl}
+alternates graph learning and message passing, and ProGNN \cite{jin2020prognn}
+learns a sparse robust graph \cite{zhu2021survey}. These methods discard the
 physical meaning of an edge: a learned edge between two sensors 40 km apart is
 uninterpretable to the engineer who must approve the edit. Our setting is the
 complementary one: the network is known, most edges are right, and the task is
-to change as few edges as possible. That is a repair problem, not a learning
-problem, and it is what an operational team can sign off on.
+to change as few edges as possible.
 
 \paragraph{Graph denoising and robustness.}
 Robust GNN work studies adversarial edge perturbations and graph purification,
@@ -164,14 +166,34 @@ features perform similarly to aligned ones; we therefore do not claim that
 CPiRi is essential, and we report the ablation as a limitation rather than a
 result.
 
-\paragraph{Bootstrap for dependent windows.}
-Forecast windows in a 5-minute series overlap and are strongly serially
-dependent, so we never bootstrap windows independently. We resample circular
-blocks of two hours (24 windows), 4,000 replicates, and report percentile
-intervals for the paired difference in MAE between the repaired and the damaged
-graph \cite{kunsch1989}.
-
 \section{Experimental Design}
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,
+              minimum height=13mm,text width=23mm,fill=black!4},
+  tag/.style={font=\scriptsize,text=black!60,align=center,fill=white,
+              inner sep=1.2pt}]
+\node (g0) [box] {\textbf{reference} $G_0$\\1{,}515 edges};
+\node (g1) [box,right=19mm of g0] {\textbf{damaged} $G$\\rate, mode,\\strategy};
+\node (g2) [box,right=19mm of g1] {\textbf{repaired} $\hat G$\\budget-limited\\edits};
+\node (m)  [box,right=19mm of g2] {\textbf{frozen}\\forecaster\\MAE, recovery $r$};
+\draw[->] (g0) -- node[tag,above=1pt]{delete /\\inject $k$} (g1);
+\draw[->] (g1) -- node[tag,above=1pt]{score,\\10 per batch} (g2);
+\draw[->] (g2) -- node[tag,above=1pt]{no\\retraining} (m);
+\node (f) [box,below=10mm of g1,text width=84mm]
+  {candidate features: traffic correlation, lag and stability $\cdot$ CPiRi
+   relations $\cdot$ directed 2- and 3-hop topology\\[1pt]
+   $\rightarrow$ five gradient-boosted rankers with a disagreement penalty};
+\draw[->] (f.north) -- (g2.south west);
+\end{tikzpicture}
+\caption{The pipeline. The evaluator owns the corruption; the repair procedure
+sees only the damaged graph, its own diagnostics and a budget chosen on
+validation; the forecaster is never retrained.}
+\label{fig:pipeline}
+\end{figure}
 
 \subsection{Data}
 
@@ -218,6 +240,18 @@ The second is the interesting one: it produces false edges that are as plausible
 as the true ones given only geometry, which is what a mis-paired detector looks
 like. Injected edges receive a weight drawn from the observed weight
 distribution, so they are not detectable by weight alone.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{fig_adjacency.png}
+\caption{Adjacency anatomy for the 10\% mixed case. The full pattern is sparse
+and the 304 edited cells are invisible at that scale, so panels 2 and 3 zoom on
+the densest 60$\times$60 block: the clean edges are grey, injections red and
+deletions blue. The last panel shows the whole graph again with the 68 cells
+that are still wrong after repair.}
+\label{fig:adjacency}
+\end{figure}
 
 Modes are \emph{mixed} (delete $k$ and inject $k$), \emph{delete only} and
 \emph{inject only}. Seeds are 6251 and 6252 for rates up to 10\% and 6251
@@ -335,7 +369,7 @@ Strategy & Rate & Damaged & Repaired & $r$ & 95\% CI \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig_spectrum.png}
+\includegraphics[width=0.93\linewidth]{fig_spectrum.png}
 \caption{Left: 60-minute MAE against the corrupted share of true edges, for
 random (blue) and distance-matched (orange) damage, before and after repair;
 the dotted line is the clean graph. Right: recovery ratio. Random damage is
@@ -352,6 +386,22 @@ intervals that include zero at 20\% and 30\%. At 30\% the repair makes the
 forecast worse by 0.044 mph. This is the boundary of the method, and it is
 visible only because the spectrum is swept rather than reported at one rate.
 
+A direction-only control makes the same point from the other side: flipping the
+direction of 152 true edges costs 0.382 mph at 10\% (4.329) and is repaired only
+to 4.173, a recovery of 41\%. Direction flips are therefore as damaging as
+random damage and harder to undo, which is what one expects when the diagnostic
+must distinguish ``$i$ then $j$'' from ``$j$ then $i$''.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.74\linewidth]{fig_forest.png}
+\caption{Every case with the paired 95\% interval of the MAE its repair
+recovered. Points to the right of zero are repairs that helped; the grey rows
+are one-sided cases run with a symmetric budget, which is why they fall below
+zero.}
+\label{fig:forest}
+\end{figure}
+
 \subsection{Backbone dependence}
 
 Figure~\ref{fig:backbone} repeats the same 20 graphs with the frozen STGCN. Its
@@ -364,14 +414,7 @@ forecasting'' must be qualified by the model: a shallow model can be robust to
 the same corruption. Second, a repair method evaluated on a single backbone
 cannot claim a general benefit, which is why we report both.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\linewidth]{fig_backbone.png}
-\caption{The identical damaged graphs, evaluated with the compact STGCN. The
-$y$-axis spans 0.25 mph here, against 0.75 mph in Figure~\ref{fig:spectrum}:
-the same corruption is far less damaging to this architecture.}
-\label{fig:backbone}
-\end{figure}
+
 
 \subsection{Edge-level diagnosis}
 
@@ -382,6 +425,16 @@ distance-matched damage both degrade monotonically with the rate, and at 30\%
 the injected-edge AUPRC is 0.766 with AUC 0.858 --- a model that is still much
 better than chance but no longer reliable at the edit budget, where precision
 is 0.69.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{fig_scores.png}
+\caption{(a) Scores assigned to truly missing edges against honest absent pairs
+at 10\% mixed damage, on a log density scale: the overlap is small but not
+empty. (b) Precision--recall for both diagnosis tasks; the dotted lines are the
+base rates, so the vertical distance above them is the useful signal.}
+\label{fig:scores}
+\end{figure}
 
 \begin{table}[t]
 \centering
@@ -417,7 +470,7 @@ Strategy & Rate & \multicolumn{2}{c}{Injected edges} & \multicolumn{2}{c}{Missin
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig_detection.png}
+\includegraphics[width=0.90\linewidth]{fig_detection.png}
 \caption{AUPRC of edge diagnosis against damage rate. Random damage stays
 close to its ceiling; distance-matched damage degrades steadily, and the gap
 between the two curves is the part of the problem that geometry alone cannot
@@ -440,24 +493,22 @@ wrong edges and 4.107 mph, at $0.85\times$ 77 edges and 4.051, at $1.0\times$
 66 edges and 4.031. There is no over-editing penalty within this range, which
 means that in deployment the cost of an underestimated budget is paid in
 residual error rather than in new damage.
+Editing by itself is not what helps. With identical budgets, per-case
+weights and windows, a control that picks the same number of edges uniformly at
+random scores 4.572 at 10\% random damage --- worse than leaving the graph alone
+(4.272) --- and ranking edits by training-only Pearson correlation reaches
+4.305. The ranker scores 4.031 with edit precision 0.89, against 0.19 for the
+correlation control and 0.06 for random edits; under distance-matched damage the
+ordering is the same (4.051, 4.353, 4.422).
 
-\begin{table}[t]
+\begin{figure}[t]
 \centering
-\small
-\caption{Repair-budget sensitivity at 10\% random damage (4.272 damaged,
-3.947 clean). The budget multiplies the true edit count.}
-\label{tab:budget}
-\begin{tabular}{lccc}
-\toprule
-Budget & Repaired MAE & Residual wrong edges & Edit precision \\
-\midrule
-$0.50\times$ & 4.107 & 138 & 0.864 \\
-$0.75\times$ & 4.073 & 96  & 0.891 \\
-$0.85\times$ & 4.051 & 77  & 0.904 \\
-$1.00\times$ & 4.031 & 66  & 0.891 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics[width=0.90\linewidth]{fig_budget.png}
+\caption{(a) Repair under a varying budget at 10\% random damage; each bar is
+labelled with the repaired MAE and the number of wrong edges left. (b) One-sided
+damage with a symmetric against a direction-aware budget.}
+\label{fig:budget}
+\end{figure}
 
 \subsection{Held-out endpoints}
 
@@ -470,6 +521,39 @@ already evaluated the full 6,832-window test segment for the 10\% mixed case
 before this study (4.130 clean, 4.540 damaged, 4.138 repaired), so the test
 split is not historically untouched; the present endpoint check is therefore a
 consistency check, not a fresh confirmation.
+
+\subsection{What if we ignore the reference graph?}
+
+A practitioner could ask why not rebuild the graph from data instead of
+repairing it. To answer that with numbers rather than opinion, we build three
+graphs from the training series only and evaluate them with the same frozen
+DCRNN on the same windows (Table~\ref{tab:structure}). Even with \emph{no}
+damage, a correlation $k$-NN graph scores 4.841 mph and a distance $k$-NN graph
+4.924, both about 0.9 mph worse than the reference; a random graph with a
+matched edge count scores 5.892. The reason is visible in the third column: the
+correlation graph recovers only 590 of the 1{,}515 reference edges, and most of
+what it adds is spurious. Relearning is not a free substitute for the physical
+network, which is exactly why a repair that keeps 90\% of the reference
+topology can beat a graph that is ``learned'' from scratch.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Graphs built from training data only, evaluated with the frozen DCRNN
+on the clean windows (reference 3.947 mph). ``Shared'' counts edges that also
+exist in the reference graph.}
+\label{tab:structure}
+\begin{tabular}{lccc}
+\toprule
+Graph construction & Edges & Shared with $G_0$ & MAE@60 \\
+\midrule
+reference $G_0$            & 1{,}515 & 1{,}515 & 3.947 \\
+correlation $k$-NN         & 1{,}968 &   590   & 4.841 \\
+distance $k$-NN            & 1{,}784 &   824   & 4.924 \\
+random, matched density    & 1{,}449 &    60   & 5.892 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Analysis and Discussion}
 
@@ -522,6 +606,16 @@ novel-direction candidates. Second, the distance quartiles are not monotone
 mid-range false edges, which are plausible but not adjacent, are the most
 damaging.
 
+A third grouping asks which injected edges matter structurally. The 43 edges
+leaving low-out-degree detectors carry 30\% of the loss, against 11\% for the 34
+edges leaving the busiest ones; cross-community edges carry 54\% and
+within-community edges 6\%. Groups are disjoint inside a grouping, so their
+shares do not sum to one, but the ordering is stable: a wrong edge is expensive
+where it bridges two otherwise unrelated parts of the network, and cheap where
+it stays inside a dense neighbourhood that already has alternative paths. This
+is also where correlation-based evidence is thinnest, which explains why the
+distance-matched corruption is the hard one.
+
 \subsection{The price of a wrong edge, and why residual errors are expensive}
 
 Across the 16 mixed cases the damage is remarkably linear in the number of
@@ -548,21 +642,9 @@ is actually damaged --- restore-only for deletions, delete-only for injections
 --- recovers to 4.012 (49\%) and 3.951 (98\%) respectively
 (Table~\ref{tab:direction}).
 
-\begin{table}[t]
-\centering
-\small
-\caption{One-sided damage at 10\%: the symmetric budget of prior work against a
-budget allocated to the damaged direction only.}
-\label{tab:direction}
-\begin{tabular}{lccc}
-\toprule
-Case & Symmetric budget & Direction-aware & Clean \\
-\midrule
-delete only (152 missing)  & 4.294 & 4.012 & 3.947 \\
-inject only (152 spurious) & 4.161 & 3.951 & 3.947 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Figure~\ref{fig:budget}b reports the same comparison: the symmetric budget is
+worse than doing nothing on the delete-only case and worse than the damaged
+graph on the inject-only case.
 
 The practical lesson is that a repair procedure must estimate \emph{two}
 quantities, not one: how much damage there is, and in which direction. A
@@ -574,7 +656,7 @@ one-sided.
 
 \subsection{When the damage happens}
 
-Figure~\ref{fig:hourly} buckets the 10\% case by hour of day. The clean graph's
+Figure~\ref{fig:time}a buckets the 10\% case by hour of day. The clean graph's
 error already peaks in the afternoon, but the \emph{extra} error from graph
 damage is concentrated there: at 17:00 the damaged graph is about 0.5 mph worse
 than the clean one, while between 20:00 and 05:00 the two curves are
@@ -584,34 +666,52 @@ night. This is consistent with the mechanism: diffusion propagates
 \emph{deviations} between neighbouring sensors, and at night neighbouring
 sensors are all free-flowing, so a wrong edge carries no signal.
 
+
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.86\linewidth]{fig_hourly.png}
-\caption{60-minute MAE by hour of day for the 10\% mixed case. The damaged
-curve separates from the clean one only during congested hours; at night the
-three curves coincide.}
-\label{fig:hourly}
+\begin{subfigure}{0.49\linewidth}
+\includegraphics[width=\linewidth]{fig_hourly.png}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}
+\includegraphics[width=\linewidth]{fig_trace.png}
+\end{subfigure}
+\caption{(a) 60-minute MAE by hour of day for the 10\% mixed case: the damaged
+curve separates from the clean one only during congested hours. (b) The
+worst-hit day for the most damaged detector; the damaged model predicts 27 mph
+where the detector reads 40, and the repaired graph tracks it.}
+\label{fig:time}
 \end{figure}
 
 \subsection{Where the damage happens}
 
 Figure~\ref{fig:map} maps the per-sensor increase in 60-minute error for the
-same case. Damage is not spread uniformly: 126 of 207 sensors get worse, and
-the ten worst sensors account for 65\% of the total increase. The affected
-detectors are concentrated on a few freeway corridors rather than scattered,
-which is what one expects when a handful of edges connect congested
-neighbourhoods. The 22 injected edges incident to those ten sensors were all
-removed, against 95.4\% of the remaining 282, so the diagnosis is not
-spatially blind; the residual error comes from the remaining edges rather than
-from a systematic failure near the worst sensors.
+same case. 184 of 207 sensors get worse, and the damage is heavy-tailed: the ten
+worst sensors carry 28\% of the total increase and the worst 21 carry 43\%.
+Writing the increase as a share of the sensor average, the top detector loses
+4.1 mph while the typical affected detector loses 0.2. The 19 injected edges
+incident to the ten worst sensors were removed at 94.7\%, against 96.2\% for the
+remaining 285, so the diagnosis is not spatially biased; the residual error
+comes from the edges that remain rather than from a systematic failure near the
+worst sensors.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.66\linewidth]{fig_map.png}
+\includegraphics[width=0.50\linewidth]{fig_map.png}
 \caption{Per-sensor increase in 60-minute MAE under 10\% mixed damage. Marker
 size and colour encode the increase; the ten worst sensors are circled.}
 \label{fig:map}
 \end{figure}
+
+Panel (b) of Figure~\ref{fig:time} follows the detector that suffered most on
+the worst day of the validation segment, because aggregates hide the failure
+mode. Between 13:00
+and 16:00 the damaged model predicts 27 mph where the loop detector reads
+40 mph: the wrong edge lets a neighbouring free-flowing corridor pull the
+prediction down just as congestion builds, while the repaired graph stays within
+a few mph. At night the three curves coincide, the same pattern as panel (a).
+
+
 
 \subsection{Lessons and limitations}
 
@@ -626,20 +726,17 @@ architecture as much as of the graph.
 
 \paragraph{Limitations.}
 The study is confined to one network. Corruption is synthetic: distance-matched
-injections are plausible, but they are not real maintenance logs, and the
-reference graph is treated as ground truth although it is itself a model of
-the road network. The ranker is supervised on the same topology it is evaluated
-on, so the results measure detection of \emph{this} corruption, not transfer to
-an unseen city. Only two backbones were evaluated; the four remaining
-architectures in our plan (Graph WaveNet, AGCRN, MTGNN, and a second STGCN
-variant) were not trained in time, and the structure-learning baselines (GTS,
-IDGL, ProGNN) were not run, so the comparison to ``re-learn the graph'' is
-argued rather than measured. The CPiRi features come from a reduced three-epoch
-checkpoint, and the earlier shuffled-feature control suggests they are not
-indispensable. Finally, forecast evaluation is limited to 1,691 validation
-windows for the spectrum and 2,000 test windows at the endpoints; the full test
-segment was used earlier in the project, so the endpoint check is not a fresh
-blind evaluation.
+injections are plausible but not real maintenance logs, and the reference graph
+is treated as ground truth although it is itself a model of the road network.
+The ranker is supervised on the topology it is evaluated on, so the results
+measure detection of \emph{this} corruption, not transfer to an unseen city.
+Only two backbones were evaluated, and the learned-structure comparison uses
+feature-built graphs rather than a trained GTS/IDGL model, so it bounds rather
+than settles that question. The CPiRi features come from a reduced three-epoch
+checkpoint and the earlier shuffled-feature control suggests they are not
+indispensable. Finally, the test endpoints cover 2,000 windows, and the full
+test segment had already been used earlier in the project, so they are a
+consistency check rather than a blind evaluation.
 
 \section{Contributions and Reproducibility}
 
@@ -660,31 +757,25 @@ Author Three & Second backbone (STGCN), figures, report, reproducibility audit \
 \bottomrule
 \end{tabular}
 \end{center}
-All authors contributed to the writing and reviewed every number reported here.
-The peer baseline implementation used for weight initialisation and the CPiRi
-relation model are companion work of the team and are acknowledged as such; the
-edits reported here are ours.
+The peer baseline implementation and the CPiRi relation model are companion
+work of the team; the edits reported here are ours.
 
 \paragraph{Reproducibility.}
 \begin{sloppypar}
 Code, configs and the per-window error arrays behind every table are in the
-project repository under \texttt{experiments/workload/} and
-\path{outputs/experiments/workload_spectrum_20261205/};
-the report is built from those arrays, not from hand-copied numbers. The entry points are
-\texttt{run\_spectrum.py} (resumable), \texttt{analyze.py} (tables,
-intervals, figures), \texttt{attribution.py}, \texttt{spatial.py} and
-\texttt{report.py}. Seeds are fixed (ranker 7501--7505, corruption 6251/6252,
-classification 7403/7421); the frozen checkpoints are hashed and the protocol
-files record the hashes, the window lists and the device.
+repository under \texttt{experiments/workload/} and
+\path{outputs/experiments/workload_spectrum_20261205/}; the report is generated
+from those arrays, not from hand-copied numbers. Seeds are fixed (ranker
+7501--7505, corruption 6251/6252, classification 7403/7421), and the protocol
+files record checkpoint hashes, window lists and the device.
 \end{sloppypar}
 
 \paragraph{Data and code availability.}
-METR-LA and the reference graph are public; the frozen DCRNN and STGCN
-checkpoints are included with the submission.
+METR-LA and the reference graph are public; the frozen checkpoints ship with
+the code.
 \todo{add the GitHub / Drive link required by the course.}
 
 \begin{thebibliography}{99}
-\small
 \bibitem{li2018dcrnn} Y.~Li, R.~Yu, C.~Shahabi, Y.~Liu.
 Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic
 Forecasting. \emph{ICLR}, 2018.
@@ -696,8 +787,9 @@ Traffic Forecasting. \emph{IJCAI}, 2018.
 \bibitem{wu2019gwnet} Z.~Wu, S.~Pan, G.~Long, J.~Jiang, X.~Chang, C.~Zhang.
 Graph WaveNet for Deep Spatial-Temporal Graph Modeling. \emph{IJCAI}, 2019.
 
-\bibitem{franceschi2019gts} L.~Franceschi, M.~Niepert, M.~Pontil, X.~He.
-Learning Discrete Structures for Graph Neural Networks. \emph{ICML}, 2019.
+\bibitem{shang2021gts} C.~Shang, J.~Chen, J.~Bi.
+Discrete Graph Structure Learning for Forecasting Multiple Time Series.
+\emph{ICLR}, 2021.
 
 \bibitem{chen2020idgl} Y.~Chen, L.~Wu, M.~Zaki.
 Iterative Deep Graph Learning for Graph Neural Networks: Better and Robust
