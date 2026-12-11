@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+results/
+logs/
+scratch/
+ext/
+*.npz
+*.npy
+*.pt
+*.pkl
+*.parquet
