@@ -1,117 +1,120 @@
-# 真实路网图对交通预测的贡献：代码地图
+# How much does the real road graph help traffic forecasting?
 
-> 2026-12-02 整理。论点、证据和图表见 `thesis_package/README.md`；本文件只讲**代码怎么组织、每一步用哪个脚本、结果写到哪里**。
+Code for the GO-MO graph-value project. This file covers how the code is laid out, which script does each step, and where results go.
 
-## 1. 目录
+## 1. Layout
 
-| 路径 | 内容 |
+| Path | Contents |
 |---|---|
-| `scripts/` | 全部实验代码。`NN_*.py` 是可直接运行的实验脚本，编号就是步骤号；不带编号的是被多个脚本共享的模块 |
-| `slurm/` | SLURM 启动器，一个实验脚本对应一个 `.sh`，用法写在每个文件的第 8–9 行 |
-| `data/gomo/` | GO-MO 原始数据、地图匹配结果和切片 `slice_TAG/`（主切片是 `slice_h1_c500_dense`） |
-| `data/pems_raw/astgcn/` | PEMS04 / PEMS08（ASTGCN 发布版） |
-| `ext/` | 外部官方代码：CPiRi（含 STID 模块）、AGCRN、IGNNK、INCREASE |
-| `results/` | 实验结果。JSON 存指标，`.pt` 存模型。`results/resolution/` 是**作废**的 v1（定时采样衰减有 bug），请用 `resolution_v2/` |
-| `logs/` | SLURM 日志和作业编号表（`*_jobids.txt`） |
-| `thesis_package/` | 论证包：论点、Fig0–9、数据表、答辩指导、PDF。`code/make_figures.py` 只读 `results/` |
-| `report/` | 12-01 进度报告（PDF 和生成脚本） |
-| `scratch/` | 计算节点可见的临时区。`pylib/` 放 reportlab（生成 PDF 用），`pre_refactor/` 是 12-02 重构前的脚本快照 |
+| `scripts/` | Experiment code. `NN_*.py` files are runnable experiments, numbered by step. Files without a number are shared modules. |
+| `slurm/` | SLURM launchers, one per experiment script. Usage is in lines 8-9 of each file. |
+| `thesis_package/code/` | Figure, table and PDF builders. They only read from `results/`. |
+| `report/` | Builder for the 12-01 progress report. |
 
-## 2. 共享模块（`scripts/`，不带编号）
+Not in the repo (too large, or third-party):
 
-| 模块 | 作用 | 使用者 |
+| Path | Contents |
+|---|---|
+| `data/gomo/` | GO-MO raw data, map-matching output and slices `slice_TAG/` (main slice: `slice_h1_c500_dense`) |
+| `data/pems_raw/astgcn/` | PEMS04 / PEMS08 (ASTGCN release) |
+| `ext/` | Upstream code: CPiRi (includes STID), AGCRN, IGNNK, INCREASE |
+| `results/` | Metrics as JSON, models as `.pt`. `results/resolution/` is an old v1 with a bug in the downsampling; use `resolution_v2/`. |
+| `logs/` | SLURM logs and job id lists (`*_jobids.txt`) |
+
+## 2. Shared modules (`scripts/`)
+
+| Module | What it does | Used by |
 |---|---|---|
-| `stdata.py` | **预测实验的统一数据协议**：读 PEMS04/08 和 GO-MO 切片；聚合到采样间隔 DT（同一块内非缺失值取均值）；按时间先后划分；12 步输入 → 12 步输出的窗口；日历时段均值曲线（残差学习和按工况分层都用它） | 82、84、85、95 |
-| `dcrnn.py` | DCRNN（Li 等 2018）的 PyTorch 实现，忠实于官方 TF 版；可选节点 ID 嵌入（`emb_dim`） | 40、41、71、72、82、84、85、95 |
-| `gomo_common.py` | OSM 路网（RNG）读成有向边数组、传感器表、文本规范化 | 31、33、88、91、93、gomo_audit |
-| `gomo_graph.py` | 真实有向图的构建：在 OSM 主干路网上做“首次命中”收缩 | 33、91、93 |
-| `gomo_corrupt.py` | 图损坏规格字符串（`del:P:SEED`、`adddist:…` 等） | 40、41、61、71、72、gomo_audit |
-| `gomo_calendar.py` | GO-MO 日历特征（`FEAT=tod|cal`） | 40、41、71、72、88 |
-| `gomo_audit.py` | 无标签的图审计与修复（HistGB，交叉拟合） | 71、72 |
+| `stdata.py` | Data protocol for all forecasting runs: loads PEMS04/08 and GO-MO slices, aggregates to interval DT (mean of non-missing values in each block), chronological split, 12-in/12-out windows, calendar mean profiles (used for residual learning and regime strata) | 82, 84, 85, 95 |
+| `dcrnn.py` | PyTorch DCRNN (Li et al. 2018), following the official TF version. Optional node-id embedding (`emb_dim`). | 40, 41, 71, 72, 82, 84, 85, 95 |
+| `gomo_common.py` | Reads the OSM road network (RNG) into directed edge arrays, sensor table, text normalization | 31, 33, 88, 91, 93, gomo_audit |
+| `gomo_graph.py` | Builds the real directed graph by first-hit contraction on the OSM arterial network | 33, 91, 93 |
+| `gomo_corrupt.py` | Graph corruption spec strings (`del:P:SEED`, `adddist:...`, etc.) | 40, 41, 61, 71, 72, gomo_audit |
+| `gomo_calendar.py` | GO-MO calendar features (`FEAT=tod|cal`) | 40, 41, 71, 72, 88 |
+| `gomo_audit.py` | Label-free graph audit and repair (HistGB, cross-fitted) | 71, 72 |
 
-**改数据协议时只改 `stdata.py`。** 改完运行 `.venv/bin/python scripts/check_stdata.py`。它把新代码和 `scratch/pre_refactor/` 里重构前的内联代码逐位对比，覆盖所有数据集和采样间隔。
+If you change the data protocol, change it in `stdata.py` only, then run `.venv/bin/python scripts/check_stdata.py`. It compares the module bit-for-bit against the pre-refactor inline code (kept locally in `scratch/pre_refactor/`) on every dataset and interval.
 
-## 3. 实验流水线（按论证顺序）
+## 3. Pipeline
 
-运行方式：`sbatch -J NAME slurm/<launcher>.sh ARGS`；CPU 任务用 `slurm/9x_cpu.sh`（会排除 node7，那台机器文件读写会卡住）。
-所有脚本都用 `.venv/bin/python`，并设置 `PYTHONPATH=scripts`（启动器已经设好）。
+Run with `sbatch -J NAME slurm/<launcher>.sh ARGS`. CPU jobs use `slurm/9x_cpu.sh`, which excludes node7 (its file I/O hangs). All scripts run with `.venv/bin/python` and `PYTHONPATH=scripts`; the launchers set this up.
 
-### 3.0 数据和真实图（GO-MO）
-| 脚本 | 做什么 | 输出 | 启动器 |
+### 3.0 Data and the real graph (GO-MO)
+| Script | What it does | Output | Launcher |
 |---|---|---|---|
-| `30_gomo_ingest.py` | 年度 CSV 转成 Parquet，并统计每个传感器每月的数据质量 | `data/gomo/traffic_2024.parquet`、`results/30_quality_2024.npz` | `30_ingest.sh` |
-| `31_gomo_match.py` | 学一个“传感器 → 有向路段”的匹配器，只用几何和元数据，不用交通数据 | `data/gomo/match.npz`、`results/31_match_report.json` | — |
-| `33_gomo_slice.py` | 选传感器、构建真实图、截取时间段、验证 | `data/gomo/slice_TAG/`（`flow.npy`、`graph.npz`、`meta.json`） | `33_slice_main.sh` 等 |
+| `30_gomo_ingest.py` | Yearly CSV to Parquet, plus per-sensor monthly quality stats | `data/gomo/traffic_2024.parquet`, `results/30_quality_2024.npz` | `30_ingest.sh` |
+| `31_gomo_match.py` | Learns a sensor-to-directed-road-segment matcher from geometry and metadata only (no traffic data) | `data/gomo/match.npz`, `results/31_match_report.json` | - |
+| `33_gomo_slice.py` | Picks sensors, builds the real graph, cuts the time range, validates | `data/gomo/slice_TAG/` (`flow.npy`, `graph.npz`, `meta.json`) | `33_slice_main.sh` etc. |
 
-### 3.1 最初的计划：审计并修复图（已被证伪，F1/F3）
-| 脚本 | 做什么 | 输出 |
+### 3.1 Original plan: audit and repair the graph (did not work, F1/F3)
+| Script | What it does | Output |
 |---|---|---|
-| `40_train_dcrnn.py`、`41_frozen_eval.py` | 在切片上训练 DCRNN；冻结后换上损坏的图测试 | `results/dcrnn/`、`results/frozen_*.json` |
-| `50_wave_events.py` | LWR 交通波事件能否判断方向（F3） | `results/50_wave_*.json` |
-| `60_cpiri_train.py`、`61_cpiri_attention.py` | CPiRi 端到端训练；它的注意力和真实图对比 | `results/cpiri/`、`results/61_attn_*.json` |
-| `70_sundial_cache.py` | 缓存 Sundial 隐状态（72 要用） | `slice_TAG/sundial_*.npy` |
-| `71_audit_eval.py` | 闭环：损坏 → 审计 → 修复 → 冻结的 DCRNN（F1：修复器从不改动图） | `results/audit/` |
+| `40_train_dcrnn.py`, `41_frozen_eval.py` | Train DCRNN on a slice, then freeze it and test with corrupted graphs | `results/dcrnn/`, `results/frozen_*.json` |
+| `50_wave_events.py` | Can LWR traffic-wave events tell edge direction? (F3) | `results/50_wave_*.json` |
+| `60_cpiri_train.py`, `61_cpiri_attention.py` | End-to-end CPiRi training; compare its attention with the real graph | `results/cpiri/`, `results/61_attn_*.json` |
+| `70_sundial_cache.py` | Cache Sundial hidden states (needed by 72) | `slice_TAG/sundial_*.npy` |
+| `71_audit_eval.py` | Closed loop: corrupt, audit, repair, evaluate with frozen DCRNN (F1: the repairer never changes the graph) | `results/audit/` |
 
-### 3.2 C1：对有历史数据的传感器，图 ≈ 节点身份
-| 脚本 | 做什么 | 输出 | 图 |
+### 3.2 C1: for sensors with history, graph ≈ node identity
+| Script | What it does | Output | Figure |
 |---|---|---|---|
-| `72_cpiri_graph.py` | 带图结构编码的 Transformer（基于缓存的 Sundial），做图、ID、增强的消融 | `results/cpiri_graph/` | Fig1 |
-| `82_resolution.py` | DCRNN：不用图 / 只加 ID / 只加图 / 图 + ID × 采样间隔；`GRAPH=err-*` 在真实匹配错误图上重训；`RESID=1` 只学日历残差 | `results/resolution_v2/` | Fig2、Fig8 |
-| `83_resolution_summary.py` | 82 的图收益汇总 | `results/83_resolution_summary_v2.json` | — |
-| `84_scenario_eval.py` | 82 模型的结果按场景分层（工况、时段、预测步长、节点度） | `results/84_scenario_eval.json` | Fig3 |
-| `85_model_zoo.py` | GWNet / STID × 4 种图设置；`RESID=1` 只学残差 | `results/zoo/` | 正文、Fig9 |
+| `72_cpiri_graph.py` | Transformer with graph structural bias on cached Sundial features; graph / ID / augmentation ablations | `results/cpiri_graph/` | Fig1 |
+| `82_resolution.py` | DCRNN: no graph / ID only / graph only / graph + ID, across intervals. `GRAPH=err-*` retrains on real matching-error graphs; `RESID=1` learns only the calendar residual | `results/resolution_v2/` | Fig2, Fig8 |
+| `83_resolution_summary.py` | Summary of graph gains from 82 | `results/83_resolution_summary_v2.json` | - |
+| `84_scenario_eval.py` | 82 results split by regime, time of day, horizon and node degree | `results/84_scenario_eval.json` | Fig3 |
+| `85_model_zoo.py` | GWNet / STID with 4 graph settings; `RESID=1` for residual-only | `results/zoo/` | text, Fig9 |
 
-### 3.3 坏传感器复原（F4）
-| 脚本 | 做什么 | 输出 | 图 |
+### 3.3 Reconstructing a broken sensor (F4)
+| Script | What it does | Output | Figure |
 |---|---|---|---|
-| `72_cpiri_graph.py TARGET=recon` | 复原被遮住的传感器（`slurm/73_recon.sh`） | `results/cpiri_graph/` | Fig5 |
-| `74_recon_baselines.py`、`75_recon_summary.py` | 不用学习的基线；汇总 | `results/75_recon_summary_*.json` | Fig5 |
-| `76_error_strata.py` | 图在几何有歧义的地方是否更有用（F2：不是） | `results/76_error_strata_*.json` | — |
+| `72_cpiri_graph.py TARGET=recon` | Reconstruct masked sensors (`slurm/73_recon.sh`) | `results/cpiri_graph/` | Fig5 |
+| `74_recon_baselines.py`, `75_recon_summary.py` | Non-learned baselines; summary | `results/75_recon_summary_*.json` | Fig5 |
+| `76_error_strata.py` | Does the graph help more where geometry is ambiguous? (F2: no) | `results/76_error_strata_*.json` | - |
 
-### 3.4 C3：没有历史数据的新传感器
-| 脚本 | 做什么 | 输出 | 图 |
+### 3.4 C3: new sensors with no history
+| Script | What it does | Output | Figure |
 |---|---|---|---|
-| `72_cpiri_graph.py HOLDOUT=0.2` | 归纳式新传感器测试（`slurm/77_newsensor.sh`） | `results/cpiri_graph/` | Fig6 |
-| `78_newsensor_summary.py` | 汇总，并和基线比较 | `results/78_newsensor_summary_*.json` | Fig6 |
-| `79_newsensor_replicate.py` | 在 6 个 GO-MO 切片和 PEMS 上复现 | `results/79_newsensor_replicate.json` | — |
-| `86_kriging.py` | IGNNK / INCREASE（最先进的克里金方法） | `results/kriging/` | — |
-| `88_g2i.py`、`89_g2i_summary.py` | 我们提出的 G2I 方法（F8：没有通过门槛） | `results/g2i/`、`results/89_g2i_summary.json` | — |
+| `72_cpiri_graph.py HOLDOUT=0.2` | Inductive new-sensor test (`slurm/77_newsensor.sh`) | `results/cpiri_graph/` | Fig6 |
+| `78_newsensor_summary.py` | Summary and baseline comparison | `results/78_newsensor_summary_*.json` | Fig6 |
+| `79_newsensor_replicate.py` | Replication on 6 GO-MO slices and PEMS | `results/79_newsensor_replicate.json` | - |
+| `86_kriging.py` | IGNNK / INCREASE kriging baselines | `results/kriging/` | - |
+| `88_g2i.py`, `89_g2i_summary.py` | Our G2I method (F8: did not pass the bar) | `results/g2i/`, `results/89_g2i_summary.json` | - |
 
-### 3.5 C2：有向图不能从数据中恢复
-| 脚本 | 做什么 | 输出 | 图 |
+### 3.5 C2: edge direction can't be recovered from data
+| Script | What it does | Output | Figure |
 |---|---|---|---|
-| `90_dir_feasibility.py` | 只用数据判断边是否存在、方向如何 | `results/90_dir_feasibility_*.json` | Fig4 |
-| `91_dir_tiebreak.py` | 交通数据能否帮助匹配器在双向道路上定方向 | `results/91_dir_tiebreak_*.json` | Fig4c |
-| `92_dir_resolution.py` | 判断方向的能力随采样间隔怎么变（PEMS 5–60 min） | `results/92_dir_resolution.json` | Fig7 |
-| `94_dir_synthetic.py` | 用合成数据检验衰减界（C2 理论） | `results/94_dir_synthetic.json` | — |
+| `90_dir_feasibility.py` | Edge existence and direction from data alone | `results/90_dir_feasibility_*.json` | Fig4 |
+| `91_dir_tiebreak.py` | Can traffic data help the matcher pick direction on two-way roads? | `results/91_dir_tiebreak_*.json` | Fig4c |
+| `92_dir_resolution.py` | Direction accuracy vs. sampling interval (PEMS, 5-60 min) | `results/92_dir_resolution.json` | Fig7 |
+| `94_dir_synthetic.py` | Checks the decay bound on synthetic data (C2 theory) | `results/94_dir_synthetic.json` | - |
 
-### 3.6 C1.3b / C4：真实匹配错误，误差来源
-| 脚本 | 做什么 | 输出 | 图 |
+### 3.6 C1.3b / C4: real matching errors, where the error comes from
+| Script | What it does | Output | Figure |
 |---|---|---|---|
-| `93_real_errors.py` | 按真实匹配流程的失败方式生成错误图 | `slice_h1_c500_dense/W_err_*.npy`、`results/93_real_errors.json` | — |
-| `95_real_err_eval.py` | 冻结的 DCRNN 换上真实错误图测试 | `results/95_real_err_eval.json` | Fig8a |
-| `96_summary.py` | 82 在错误图上重训、82 残差版的汇总 | `results/96_summary.json` | Fig8 |
-| `97_residual_decomp.py` | 用线性模型逐级分解误差（日历 → 自身残差 → 邻居） | `results/97_residual_decomp_*.json` | — |
-| `99_stid_resid_summary.py` | STID 残差版对比普通 STID 和残差版 DCRNN | `results/99_stid_resid_summary.json` | Fig9 |
+| `93_real_errors.py` | Error graphs following how the real matching pipeline fails | `slice_h1_c500_dense/W_err_*.npy`, `results/93_real_errors.json` | - |
+| `95_real_err_eval.py` | Frozen DCRNN tested on real error graphs | `results/95_real_err_eval.json` | Fig8a |
+| `96_summary.py` | Summary of 82 retrained on error graphs and 82 residual runs | `results/96_summary.json` | Fig8 |
+| `97_residual_decomp.py` | Step-by-step linear error decomposition (calendar, own residual, neighbors) | `results/97_residual_decomp_*.json` | - |
+| `99_stid_resid_summary.py` | Residual STID vs. plain STID and residual DCRNN | `results/99_stid_resid_summary.json` | Fig9 |
 
-### 3.7 其他
-| 脚本 | 做什么 | 输出 |
+### 3.7 Other
+| Script | What it does | Output |
 |---|---|---|
-| `80_agcrn_missing.py` | AGCRN 官方代码在 PEMS 上的复现（含缺失数据设置） | `results/agcrn/` |
-| `check_stdata.py` | `stdata.py` 的回归检查 | 只在屏幕上打印 |
+| `80_agcrn_missing.py` | Official AGCRN on PEMS, including missing-data settings | `results/agcrn/` |
+| `check_stdata.py` | Regression check for `stdata.py` | stdout only |
 
-## 4. 被比较的模型
+## 4. Models
 
-| 模型 | 简介 | 代码 |
+| Model | Summary | Code |
 |---|---|---|
-| DCRNN | 扩散图卷积放进 GRU 编码器-解码器；必须有图（没有图时退化为每个节点共享的 GRU） | `scripts/dcrnn.py` |
-| GWNet | 扩张门控时间卷积 + 图卷积 + 可学习的自适应邻接矩阵 | `85_model_zoo.py` 中的 `GWNet` |
-| STID | 不用图、不用循环网络：过去 12 步 + 节点嵌入 + 时段嵌入 + 星期嵌入，经残差 MLP 直接输出 12 步。“只加图”版本去掉节点嵌入，在每层 MLP 后加一次路网消息传递 | `85_model_zoo.py` 中的 `STIDG`；MLP 模块来自 `ext/CPiRi/baselines/STID` |
-| 图 Transformer | 冻结 Sundial 编码每个传感器，用不带位置编码的通道 Transformer 加图结构偏置 | `72_cpiri_graph.py` |
-| AGCRN、IGNNK、INCREASE | 官方代码 | `ext/` |
+| DCRNN | Diffusion graph convolution inside a GRU encoder-decoder. Needs a graph; without one it reduces to a GRU shared across nodes. | `scripts/dcrnn.py` |
+| GWNet | Dilated gated temporal conv + graph conv + learned adaptive adjacency | `GWNet` in `85_model_zoo.py` |
+| STID | No graph, no recurrence: last 12 steps + node, time-of-day and day-of-week embeddings, residual MLP, 12-step output. The graph-only variant drops the node embedding and adds one round of road-graph message passing after each MLP layer. | `STIDG` in `85_model_zoo.py`; MLP from `ext/CPiRi/baselines/STID` |
+| Graph Transformer | Frozen Sundial encodes each sensor; channel Transformer without positional encoding, plus a graph structural bias | `72_cpiri_graph.py` |
+| AGCRN, IGNNK, INCREASE | Official code | `ext/` |
 
-## 5. 复现性说明
+## 5. Reproducibility
 
-- 主实验都用 3 个种子（0/1/2）。DCRNN 和 STID 在同一 GPU 型号上可以**逐位复现**（12-02 已验证）。GWNet 不行：卷积用了非确定性的 cuDNN 算法，同一脚本同一种子跑两次，结果差约 1%。所以 GWNet 只看 3 个种子的均值。
-- 所有 z-score 统计量、日历曲线和 HA 都只用训练段的数据。
-- 结果更新后重新生成论证包：`.venv/bin/python thesis_package/code/make_figures.py`，然后 `PYTHONPATH=scratch/pylib .venv/bin/python thesis_package/code/build_pdf.py`。
+- Main experiments use 3 seeds (0/1/2). DCRNN and STID reproduce bit-for-bit on the same GPU model (checked 12-02). GWNet does not: its convolutions pick non-deterministic cuDNN algorithms, so two runs with the same seed differ by about 1%. Only the 3-seed mean is reported for GWNet.
+- z-score stats, calendar profiles and HA use the training split only.
+- To rebuild figures after new results: `.venv/bin/python thesis_package/code/make_figures.py`, then `.venv/bin/python thesis_package/code/build_pdf.py` (needs reportlab on `PYTHONPATH`).
